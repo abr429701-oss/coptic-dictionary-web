@@ -67,6 +67,14 @@ jobs:
         if: steps.decide.outputs.deploy == 'true'
         run: node scripts/build-site.mjs data/dictionary.json _site
 
+      - name: Build word pages, letter indexes and sitemap
+        if: steps.decide.outputs.deploy == 'true'
+        run: node scripts/build-word-pages.mjs data/dictionary.json _site
+
+      - name: Verify word pages (links, sitemap, metadata)
+        if: steps.decide.outputs.deploy == 'true'
+        run: python3 scripts/verify-word-pages.py _site
+
       - uses: actions/configure-pages@v5
         if: steps.decide.outputs.deploy == 'true'
         with:
