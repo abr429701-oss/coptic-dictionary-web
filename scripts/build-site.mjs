@@ -113,6 +113,7 @@ cpSync("css/app.css", `${OUT}/css/app.css`);
 cpSync("sw.js", `${OUT}/sw.js`);
 cpSync("manifest.webmanifest", `${OUT}/manifest.webmanifest`);
 cpSync("google8ced0966e1c18dd9.html", `${OUT}/google8ced0966e1c18dd9.html`); // Google Search Console verification file
+cpSync("sitemap-test.xml", `${OUT}/sitemap-test.xml`); // temporary fetch diagnostic
 for (const dir of ["fonts", "assets", "audio-human", "audio-appscript"]) if (existsSync(dir)) cpSync(dir, `${OUT}/${dir}`, { recursive: true });
 writeFileSync(`${OUT}/index.html`, readFileSync("index.html", "utf8").replaceAll("__B__", B).replace("null; /*MANIFEST*/", `${JSON.stringify(manifest)};`));
 writeFileSync(`${OUT}/.nojekyll`, "");
