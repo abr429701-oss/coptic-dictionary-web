@@ -8,6 +8,49 @@
   var toastEl = null;
   var toastTimer = 0;
 
+  /* ===== تتبّع استخدام صفحة التبرع (beacon خفيف، بلا أي بيانات شخصية) =====
+     حدث واحد fire-and-forget لكل زيارة/نقرة/نسخة ناجحة إلى POST /donate-hit
+     على وركر البوت (منصة web فقط): لا انتظار، لا إعادة محاولة، لا أي أثر
+     مرئي للمستخدم، ولا يُرسَل أي قيمة منسوخة — التفصيل هو اسم الحقل فقط
+     (مثل usd_account_number). Content-Type نصي عادي حتى لا يحتاج الطلب
+     preflight — العقد يضمن CORS * على الـ POST نفسه فقط. */
+  var BEACON_URL = "https://coptic-dictionary-bot.abr429701.workers.dev/donate-hit";
+
+  function beacon(event, detail) {
+    try {
+      if (typeof fetch !== "function") return;
+      var body = { platform: "web", event: event, ts: Date.now() };
+      if (detail) body.detail = detail;
+      fetch(BEACON_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(body),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* اسم الحقل فقط من التسمية الإنجليزية الظاهرة (لا القيمة المنسوخة أبدًا):
+     usd_account_number ، gbp_sort_code ، eur_iban ، instapay_address … */
+  function fieldLabel(btn) {
+    try {
+      var field = btn.closest ? btn.closest(".dn-field") : null;
+      if (!field) return "unknown";
+      var en = field.querySelector('.dn-k .dn-l[data-l="en"]');
+      var slug = en ? String(en.textContent || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") : "";
+      var scope = "";
+      var card = field.closest(".dn-cc");
+      if (card) {
+        var cur = card.querySelector(".dn-cur");
+        if (cur) scope = String(cur.textContent || "").trim().toLowerCase();
+      } else if (field.closest(".dn-route")) {
+        scope = "instapay";
+      }
+      if (slug && scope && slug.indexOf(scope + "_") !== 0) return scope + "_" + slug;
+      return slug || scope || "unknown";
+    } catch (e) { return "unknown"; }
+  }
+
   function lang() {
     var l = document.documentElement.lang || "ar";
     return COPIED[l] ? l : "en";
@@ -49,7 +92,7 @@
 
   function copy(text, btn) {
     var finish = function (ok) {
-      if (ok) { mark(btn); showToast(COPIED[lang()]); }
+      if (ok) { mark(btn); showToast(COPIED[lang()]); beacon("copy_click", fieldLabel(btn)); }
       else showToast(FAILED[lang()]);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -84,6 +127,9 @@
       copy(copyBtn.getAttribute("data-copy") || "", copyBtn);
       return;
     }
+    /* روابط الدفع: beacon فقط — لا منع ولا تأخير، الرابط يفتح كالمعتاد. */
+    if (t.closest('a[href*="ipn.eg"]')) { beacon("instapay_click"); return; }
+    if (t.closest('a[href*="ko-fi.com"]')) { beacon("kofi_click"); return; }
     var langBtn = t.closest(".dn-lang button[data-lang]");
     if (langBtn) setLang(langBtn.getAttribute("data-lang"));
   });
@@ -93,4 +139,6 @@
     var saved = localStorage.getItem("khmi-lang");
     if (saved && COPIED[saved]) setLang(saved);
   } catch (e) {}
+
+  beacon("pageview");
 })();
