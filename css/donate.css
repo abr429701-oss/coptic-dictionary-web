@@ -88,10 +88,11 @@ html[lang="de"] .dn-copy-label:before{content:"Kopieren"}
   .dn-card{width:100%;max-height:92vh;padding:20px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
   .dn-title{font-size:19px}
   .dn-cards{grid-template-columns:1fr}
-  .dn-field{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 7px;padding:8px 10px}
+  .dn-field{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 7px;padding:8px 10px}
   .dn-field-body{display:contents}
-  .dn-k{grid-column:1;grid-row:1;text-align:start;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dn-k{grid-column:1;grid-row:1;text-align:start;font-size:12px;white-space:nowrap}
   .dn-v{grid-column:2;grid-row:1;min-width:0}
+  .dn-v--code{overflow:hidden;text-overflow:ellipsis}
   .dn-copy{grid-column:3;grid-row:1}
   .donate-btn{height:44px;padding:0 16px;font-size:14px}
 }
