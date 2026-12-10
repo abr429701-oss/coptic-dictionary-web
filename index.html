@@ -161,6 +161,25 @@
     :root[data-theme=dark] .wotd-play[aria-pressed=true]{border-color:var(--red-soft);color:var(--red-soft)}
   </style>
   <link rel="stylesheet" href="css/donate.css?b=__B__">
+  <style>
+    /* الموبايل: شريط ثانٍ صغير تحت صف الهيدر للقائمة واللغات — أكبر وأوضح */
+    .site-header .menu-toggle .menu-label{display:none}
+    @media(max-width:700px){
+      .site-header{flex-wrap:wrap;height:auto;padding-bottom:10px;gap:8px 10px}
+      .header-actions{display:contents}
+      .site-header .wordmark{order:1;flex:1 1 auto;min-width:0}
+      .site-header .top-cta{order:2}
+      .site-header .lang-switcher{order:3;flex:1 1 auto;height:40px;padding:3px;gap:3px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);box-shadow:none}
+      .site-header .lang-btn,.site-header .lang-btn:first-child{flex:1;height:34px;padding:0;border:0;border-radius:9px;color:rgba(247,240,226,.8);font-size:13px;font-weight:700;letter-spacing:.02em}
+      .site-header .lang-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+      .site-header .lang-btn.active,:root[data-theme=dark] .site-header .lang-btn.active{color:#fff;background:linear-gradient(135deg,#ff7043,#d84315)}
+      :root[data-theme=dark] .site-header .lang-btn{color:rgba(247,240,226,.8)}
+      .site-header .menu-toggle{order:4;width:auto;height:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#f7f0e2;font-size:13px;font-weight:800;box-shadow:none}
+      .site-header .menu-toggle:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+      .site-header .menu-toggle svg{width:19px;height:19px}
+      .site-header .menu-toggle .menu-label{display:inline}
+    }
+  </style>
 </head>
 <body>
   <a class="skip" id="skipLink" href="#wordInput">انتقل إلى البحث</a>
@@ -181,6 +200,7 @@
           </div>
           <button id="menuButton" class="menu-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menuPanel">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+            <span class="menu-label">القائمة</span>
             <span id="menuBadge" class="notification-badge" hidden></span>
           </button>
           <a class="top-cta" href="downloads/"><span class="dl-l" data-l="ar">حمّل التطبيق</span><span class="dl-l" data-l="en">Get the app</span><span class="dl-l" data-l="fr">Télécharger</span><span class="dl-l" data-l="de">App laden</span></a>
