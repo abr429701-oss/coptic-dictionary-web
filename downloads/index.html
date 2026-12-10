@@ -604,7 +604,7 @@ var DL = {"android": {"key": "n.android", "name": "أندرويد", "version": "
     for(var k in map){ if(DL[k] && map[k] && DL[k].version!==map[k]){ DL[k].version=map[k]; changed=true; } }
     if(changed && cur && scrim.classList.contains('on')) fill(cur);
   };
-  (function(){
+  window.__refreshDesktopVersion=function(){
     if(typeof fetch!=="function") return;
     var BASE="https://raw.githubusercontent.com/abr429701-oss/coptic-khmi-updates/main/";
     var M={windows:"latest-windows.json","mac-m1":"latest-macos.json","mac-intel":"latest-macos.json",linux:"latest-linux.json"};
@@ -619,7 +619,8 @@ var DL = {"android": {"key": "n.android", "name": "أندرويد", "version": "
       }
       (function(key,p){ p.then(function(v){ if(!v) return; got[key]=v; window.__setDesktopVersion(got); }); })(k,seen[file]);
     }
-  })();
+  };
+  window.__refreshDesktopVersion();
 
   document.addEventListener('click', function(ev){
     var a = ev.target && ev.target.closest ? ev.target.closest('a[data-dl]') : null;
