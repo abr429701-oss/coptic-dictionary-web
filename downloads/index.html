@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تحميل قاموس Ⲭⲏⲙⲓ — كل المنصات</title>
 <meta name="description" content="كل نسخ قاموس Ⲭⲏⲙⲓ القبطي في صفحة واحدة: أندرويد، آيفون، ويندوز، ماك، لينكس، وبوتات تيليجرام وواتساب وماسنجر.">
-<link rel="canonical" href="https://copticdictionry.neocities.org/downloads.html">
-<meta property="og:url" content="https://copticdictionry.neocities.org/downloads.html">
+<link rel="canonical" href="https://abr429701-oss.github.io/coptic-dictionary-web/downloads/">
+<meta property="og:url" content="https://abr429701-oss.github.io/coptic-dictionary-web/downloads/">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <meta name="theme-color" content="#f2ede6">
 <link rel="stylesheet" href="../css/app.css?b=__B__">
+<link rel="stylesheet" href="../css/donate.css?b=__B__">
 <style>
 @font-face{font-family:'CopticPage';src:url('fonts/noto-sans-coptic-coptic-400-normal.woff2') format('woff2');font-display:swap;unicode-range:U+2C80-2CFF,U+03E2-03EF}
 /* palette: the app's own light theme (constants/colors.ts) — cream ground, white cards, maroon as the action colour, gold as the accent */
@@ -133,14 +134,45 @@ body{background:var(--bg);color:var(--ink);
 .sheet .pct{flex:0 0 auto;min-width:36px;text-align:left;font-size:12px;font-weight:800;
   color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
-.hd .lang{margin-inline-start:auto;display:flex;align-items:center;gap:2px;background:var(--card);
-  border:1px solid var(--line,var(--hair));border-radius:999px;padding:2px;flex:0 0 auto;box-shadow:var(--shadow)}
-.hd .lang button{appearance:none;border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;
-  letter-spacing:.03em;color:var(--muted);padding:5px 7px;border-radius:999px;line-height:1;cursor:pointer;
-  transition:background .15s ease,color .15s ease,transform .12s ease}
-.hd .lang button.on{background:var(--red);color:#fff}
-.hd .lang button:active{transform:scale(.94)}
-.hd .lang button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:1px}
+.hd-act{margin-inline-start:auto;display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.hd-menu,.hd-donate{appearance:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;
+  color:#f7f0e2;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:11px;
+  height:34px;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+.hd-menu{width:34px;padding:0}
+.hd-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hd-donate{gap:6px;padding:0 11px;font-size:12.5px;font-weight:800;line-height:1}
+.hd-donate svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#f0b64e;stroke-width:1.9;stroke-linejoin:round;transition:fill .16s ease}
+.hd-menu:hover,.hd-donate:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.34)}
+.hd-donate:hover svg{fill:rgba(240,182,78,.22)}
+.hd-menu:active,.hd-donate:active{transform:scale(.95)}
+.hd-menu:focus-visible,.hd-donate:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+@media(max-width:359px){.hd-donate{padding:0 9px}.hd-act .hd-donate .dl-l{display:none!important}}
+
+/* ===== القائمة: درج من نفس جهة الزرار ===== */
+.menu-scrim{position:fixed;inset:0;z-index:60;background:rgba(30,22,10,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease}
+body.menu-open .menu-scrim{opacity:1;pointer-events:auto}
+#menuPanel{position:fixed;z-index:70;top:0;bottom:0;inset-inline-end:0;inset-inline-start:auto;
+  width:min(84vw,318px);display:flex;flex-direction:column;gap:2px;
+  padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));
+  background:var(--card);border-inline-start:1px solid var(--line-strong);
+  box-shadow:-20px 0 44px -32px rgba(74,26,16,.7);overflow:auto;visibility:hidden;
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.25,1),visibility .28s}
+html[dir="rtl"] #menuPanel{transform:translateX(-102%);box-shadow:20px 0 44px -32px rgba(74,26,16,.7)}
+#menuPanel.is-open,html[dir="rtl"] #menuPanel.is-open{visibility:visible;transform:translateX(0)}
+body.menu-open{overflow:hidden}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}
+.menu-title{font-size:13px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+.menu-close{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:11px;
+  background:var(--card-2,#faf7f3);color:var(--muted);cursor:pointer}
+.menu-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu-close:hover{color:var(--red);border-color:rgba(139,0,0,.34)}
+.menu-item{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:12px;
+  color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;background:transparent;
+  transition:background .15s ease,color .15s ease}
+.menu-item svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--red)}
+.menu-item:hover{background:var(--card-2,#faf7f3);color:var(--red)}
+.menu-item:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-2px}
 html[dir="ltr"] .hd h1{justify-content:flex-start}
 
 
@@ -164,9 +196,6 @@ html[lang="de"] .nm{font-size:15px}
   .hd.v3bar h1{font-size:15px;font-weight:700;line-height:1;color:#f7f0e2;letter-spacing:.01em;white-space:nowrap}
   .hd.v3bar h1 .cop{color:#f7f0e2;font-family:'Naqlun Coptic','CopticPage',serif;font-weight:400}
   .hd.v3bar p{color:rgba(247,240,226,.66);font-size:10px;line-height:1.2;margin-top:2px}
-  .hd.v3bar .lang{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:none}
-  .hd.v3bar .lang button{color:rgba(255,255,255,.92)}
-  .hd.v3bar .lang button.on{background:#fff;color:#8f1d12}
   @media(min-width:701px){.hd.v3bar{margin:0 -18px;padding:0 18px}}
 </style>
 <style>
@@ -190,6 +219,41 @@ html[lang="de"] .nm{font-size:15px}
 .push-toast{position:fixed;z-index:300;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));padding:10px 18px;border-radius:999px;background:#8b0000;color:#ffffff;font-size:13px;box-shadow:0 12px 26px -20px rgba(74,26,16,.35);opacity:0;transform:translate(-50%,18px);transition:opacity .2s ease,transform .2s ease}
 .push-toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
+<style>
+/* ===== القسم الختامي في صفحة التحميلات ===== */
+.dl-l{display:none}
+.dl-l[data-l="ar"]{display:inline}
+html[lang="en"] .dl-l[data-l="ar"],html[lang="fr"] .dl-l[data-l="ar"],html[lang="de"] .dl-l[data-l="ar"]{display:none}
+html[lang="en"] .dl-l[data-l="en"],html[lang="fr"] .dl-l[data-l="fr"],html[lang="de"] .dl-l[data-l="de"]{display:inline}
+/* الصفحة بقت بتتظبط على طولها بدل ما تكون ثابتة على قد الشاشة */
+body{overflow:auto}
+/* أسماء المتغيّرات اللي لوحة التبرع بتستخدمها، مترجمة لباليت الصفحة دي */
+:root{
+  --surface:#ffffff; --surface-2:var(--card-2,#faf7f3);
+  --navy:var(--red,#8b0000); --navy-soft:#a8321f;
+  --red-soft:#c0492f; --teal:#2f8f7e;
+  --shadow-soft:0 8px 18px -14px rgba(74,26,16,.45);
+}
+.dl-close{position:relative;z-index:0;width:min(100%,540px);margin:0 auto;padding:6px 8px calc(30px + env(safe-area-inset-bottom,0px))}
+.dl-close-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;padding:22px 16px 18px;box-shadow:var(--shadow);text-align:center}
+.dl-close-title{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--red);letter-spacing:.2px}
+.dl-close-sub{margin:0 auto 16px;max-width:32em;font-size:13px;line-height:1.75;color:var(--muted)}
+.dl-contact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dl-c{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card-2,#faf7f3);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.dl-c svg{width:20px;height:20px;flex:0 0 20px}
+.dl-c--wa svg{fill:#25d366}
+.dl-c--tg svg{fill:#229ed9}
+.dl-c--fb svg{fill:#1877f2}
+.dl-c:hover{transform:translateY(-1px);border-color:var(--gold);box-shadow:0 10px 18px -14px rgba(74,26,16,.5)}
+.dl-c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dl-donate{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:9px}
+.dl-donate-note{margin:0;font-size:12px;line-height:1.7;color:var(--faint);max-width:30em}
+.dl-close-foot{margin:16px 0 0;font-size:11.5px;line-height:1.6;color:var(--faint)}
+@media(max-width:420px){
+  .dl-c{height:44px;padding:0 14px;font-size:13px;gap:7px}
+  .dl-close-card{padding:18px 12px 16px}
+}
+</style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
@@ -200,14 +264,22 @@ html[lang="de"] .nm{font-size:15px}
       <h1 dir="ltr"><span class="lat">Coptic</span> <span class="cop">ⲭⲏⲙⲓ</span></h1>
       <p data-t="tagline">القاموس القبطي — كل المنصات</p>
     </div>
-<div class="lang" role="group" aria-label="اللغة" data-taria="اللغة"><button type="button" data-lang="ar" aria-pressed="true" aria-label="العربية">AR</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button><button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button></div>
+<div class="hd-act">
+      <button id="menuButton" class="hd-menu" type="button" aria-label="القائمة" data-taria="menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+      <button id="donateMenuBtn" class="hd-donate" type="button" aria-label="تبرع" data-taria="donate" aria-haspopup="dialog" aria-controls="donatePanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>
+        <span class="dl-l" data-l="ar">تبرع</span><span class="dl-l" data-l="en">Donate</span><span class="dl-l" data-l="fr">Faire un don</span><span class="dl-l" data-l="de">Spenden</span>
+      </button>
+    </div>
   </header>
   <div class="grid">
     <div class="tile" style="--i:0;--d:190" data-key="n.android">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 17.5a7.8 7.8 0 0 1 15.6 0z"/><path d="M7.4 9.1 5.9 6.2M16.6 9.1l1.5-2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="13.6" r="1.05" fill="#fff"/><circle cx="14.6" cy="13.6" r="1.05" fill="#fff"/></svg></span>
       <b class="nm" data-t="n.android">أندرويد</b>
       
-      <a class="btn dl" href="https://copticdictionry.neocities.org/download-android" data-dl="android" rel="noopener" data-ta="dl|n.android"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="btn dl" href="download-android" data-dl="android" rel="noopener" data-ta="dl|n.android"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
       <span class="note ghost">&nbsp;</span>
     </div>
     <div class="tile" style="--i:1;--d:95" data-key="n.iphone">
@@ -221,28 +293,28 @@ html[lang="de"] .nm{font-size:15px}
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 5.6 11 4.5v6.9H3.2zM12 4.4l8.8-1.2v8.2H12zM3.2 12.6H11v6.9l-7.8-1.1zM12 12.6h8.8v8.2L12 19.6z"/></svg></span>
       <b class="nm" data-t="n.windows">ويندوز</b>
       
-      <a class="btn dl" href="https://copticdictionry.neocities.org/download-windows" data-dl="windows" rel="noopener" data-ta="dl|n.windows"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="btn dl" href="download-windows" data-dl="windows" rel="noopener" data-ta="dl|n.windows"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
       <span class="note ghost">&nbsp;</span>
     </div>
     <div class="tile" style="--i:3;--d:95" data-key="n.macm1">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z"/><path d="M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z"/></svg></span>
       <b class="nm" data-t="n.macm1">ماك M1</b>
       
-      <a class="btn dl" href="https://copticdictionry.neocities.org/download-mac-m1" data-dl="mac-m1" rel="noopener" data-ta="dl|n.macm1"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
-      <a class="note" href="../mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
+      <a class="btn dl" href="download-mac-m1" data-dl="mac-m1" rel="noopener" data-ta="dl|n.macm1"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="note" href="https://abr429701-oss.github.io/coptic-dictionary-web/mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
     </div>
     <div class="tile" style="--i:4;--d:0" data-key="n.macintel">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z"/><path d="M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z"/></svg></span>
       <b class="nm" data-t="n.macintel">ماك Intel</b>
       
-      <a class="btn dl" href="https://copticdictionry.neocities.org/download-mac-intel" data-dl="mac-intel" rel="noopener" data-ta="dl|n.macintel"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
-      <a class="note" href="../mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
+      <a class="btn dl" href="download-mac-intel" data-dl="mac-intel" rel="noopener" data-ta="dl|n.macintel"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="note" href="https://abr429701-oss.github.io/coptic-dictionary-web/mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
     </div>
     <div class="tile" style="--i:5;--d:95" data-key="n.linux">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.3c-1.95 0-3.15 1.45-3.15 3.4 0 1.05.3 1.75.3 2.4 0 1.2-1.95 2.65-2.65 4.4-.8 1.85.05 3.4 1.35 3.7.5.1 1.05.05 1.5-.05.4 1 1.4 1.65 2.65 1.65s2.25-.65 2.65-1.65c.45.1 1 .15 1.5.05 1.3-.3 2.15-1.85 1.35-3.7-.7-1.75-2.65-3.2-2.65-4.4 0-.65.3-1.35.3-2.4 0-1.95-1.2-3.4-3.15-3.4z"/><circle cx="10.55" cy="5.5" r=".95" fill="#fff"/><circle cx="13.45" cy="5.5" r=".95" fill="#fff"/><path d="M11.05 7.05h1.9L12 8.5z" fill="#e6b13a"/><ellipse cx="10.15" cy="18.75" rx="1.35" ry=".75" fill="#e6b13a"/><ellipse cx="13.85" cy="18.75" rx="1.35" ry=".75" fill="#e6b13a"/></svg></span>
       <b class="nm" data-t="n.linux">لينكس</b>
       
-      <a class="btn dl" href="https://copticdictionry.neocities.org/download-linux" data-dl="linux" rel="noopener" data-ta="dl|n.linux"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="btn dl" href="download-linux" data-dl="linux" rel="noopener" data-ta="dl|n.linux"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
       <span class="note ghost">&nbsp;</span>
     </div>
     <div class="tile" style="--i:6;--d:190" data-key="n.tg">
@@ -277,11 +349,155 @@ html[lang="de"] .nm{font-size:15px}
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8zm0 1.8c1.3 0 2.6 2.6 2.9 6.1H9.1c.3-3.5 1.6-6.1 2.9-6.1zM4.6 12c0-.7.1-1.4.3-2h2.6c-.1.7-.2 1.3-.2 2s.1 1.3.2 2H4.9c-.2-.6-.3-1.3-.3-2zm1.9 3.8h2.2c.2 1.4.6 2.6 1.1 3.4a7.6 7.6 0 0 1-3.3-3.4zm2.2-7.6H6.5a7.6 7.6 0 0 1 3.3-3.4c-.5.8-.9 2-1.1 3.4zM12 19.6c-1.3 0-2.6-2.6-2.9-6.1h5.8c-.3 3.5-1.6 6.1-2.9 6.1zm3.2-2.4c.5-.8.9-2 1.1-3.4h2.2a7.6 7.6 0 0 1-3.3 3.4zm1.3-5.2c0-.7-.1-1.3-.2-2h2.6c.2.6.3 1.3.3 2s-.1 1.4-.3 2h-2.6c.1-.7.2-1.3.2-2zm-.2-3.8c-.2-1.4-.6-2.6-1.1-3.4a7.6 7.6 0 0 1 3.3 3.4z"/></svg></span>
       <b class="nm" data-t="n.site">الموقع</b>
       
-      <a class="btn open" href="https://copticdictionry.neocities.org/" rel="noopener" data-ta="open|n.site"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <a class="btn open" href="https://abr429701-oss.github.io/coptic-dictionary-web/" rel="noopener" data-ta="open|n.site"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
       <span class="note ghost">&nbsp;</span>
     </div>
   </div>
+
+
+  <div id="donatePanel" class="dn-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="dn-card">
+      <button id="donateClose" class="dn-close" type="button" aria-label="إغلاق">×</button>
+      <div class="dn-head">
+        <h2 class="dn-title" id="donateTitle"><span class="dl-l" data-l="ar">تبرع · دعم القاموس</span><span class="dl-l" data-l="en">Donate · Support the dictionary</span><span class="dl-l" data-l="fr">Faire un don · Soutenir le dictionnaire</span><span class="dl-l" data-l="de">Spenden · Wörterbuch unterstützen</span></h2>
+        <p class="dn-sub"><span class="dl-l" data-l="ar">دعمك بيساعدنا نكمل: السيرفرات، تسجيل النطق، وتطبيقات الموبايل.</span><span class="dl-l" data-l="en">Your support keeps the work going: servers, audio recordings and the mobile apps.</span><span class="dl-l" data-l="fr">Votre soutien fait vivre le projet : serveurs, enregistrements audio et applications mobiles.</span><span class="dl-l" data-l="de">Ihre Unterstützung hält das Projekt am Laufen: Server, Audioaufnahmen und die mobilen Apps.</span></p>
+      </div>
+      <section class="dn-route">
+        <div class="dn-route-head">
+          <h3><span class="dl-l" data-l="ar">إنستاباي · من مصر</span><span class="dl-l" data-l="en">InstaPay · from Egypt</span><span class="dl-l" data-l="fr">InstaPay · depuis l'Égypte</span><span class="dl-l" data-l="de">InstaPay · aus Ägypten</span></h3>
+          <span class="dn-route-hint"><span class="dl-l" data-l="ar">تحويل فوري بالجنيه</span><span class="dl-l" data-l="en">Instant transfer in EGP</span><span class="dl-l" data-l="fr">Virement instantané en EGP</span><span class="dl-l" data-l="de">Sofortüberweisung in EGP</span></span>
+        </div>
+        <a class="dn-pay" href="https://ipn.eg/S/ebramtelda/instapay/4NHiYo" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12 6 6 6-6 6"/></svg>
+          <span class="dl-l" data-l="ar">افتح إنستاباي وأرسل المبلغ</span><span class="dl-l" data-l="en">Open InstaPay and send</span><span class="dl-l" data-l="fr">Ouvrir InstaPay et envoyer</span><span class="dl-l" data-l="de">InstaPay öffnen und senden</span>
+        </a>
+        <div class="dn-field">
+          <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان إنستاباي</span><span class="dn-l" data-l="en">InstaPay address</span></span><span class="dn-v dn-v--code" dir="ltr">ebramtelda@instapay</span></div>
+          <button class="dn-copy" type="button" data-copy="ebramtelda@instapay" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+        </div>
+      </section>
+      <section class="dn-route dn-kofi">
+        <div class="dn-kofi-copy">
+          <h3><span class="dl-l" data-l="ar">من خارج مصر · Ko-fi</span><span class="dl-l" data-l="en">From outside Egypt · Ko-fi</span><span class="dl-l" data-l="fr">Depuis l'étranger · Ko-fi</span><span class="dl-l" data-l="de">Von außerhalb Ägyptens · Ko-fi</span></h3>
+          <p class="dn-note-inline"><span class="dl-l" data-l="ar">بطاقة أو PayPal</span><span class="dl-l" data-l="en">Card or PayPal</span><span class="dl-l" data-l="fr">Carte ou PayPal</span><span class="dl-l" data-l="de">Karte oder PayPal</span></p>
+        </div>
+        <a class="dn-pay dn-pay--kofi" href="https://ko-fi.com/coptic_dictionary/tip" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          <span class="dl-l" data-l="ar">تبرع عبر Ko-fi</span><span class="dl-l" data-l="en">Donate with Ko-fi</span><span class="dl-l" data-l="fr">Donner via Ko-fi</span><span class="dl-l" data-l="de">Über Ko-fi spenden</span>
+        </a>
+      </section>
+      <div class="dn-sep"><span class="dl-l" data-l="ar">أو تحويل بنكي · Grey</span><span class="dl-l" data-l="en">Or a bank transfer · Grey</span><span class="dl-l" data-l="fr">Ou un virement bancaire · Grey</span><span class="dl-l" data-l="de">Oder Banküberweisung · Grey</span></div>
+      <div class="dn-cards">
+        <article class="dn-cc">
+          <div class="dn-cc-head"><span class="dn-cur">USD</span><span class="dn-cur-name"><span class="dl-l" data-l="ar">دولار أمريكي</span><span class="dl-l" data-l="en">US dollar</span><span class="dl-l" data-l="fr">Dollar américain</span><span class="dl-l" data-l="de">US-Dollar</span></span></div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">اسم الحساب</span><span class="dn-l" data-l="en">Account name</span></span><span class="dn-v" dir="ltr">Abram Merzik fangary Khalil</span></div>
+            <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">213669706217</span></div>
+            <button class="dn-copy" type="button" data-copy="213669706217" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">البنك</span><span class="dn-l" data-l="en">Bank</span></span><span class="dn-v dn-v--code" dir="ltr">Lead</span></div>
+            <button class="dn-copy" type="button" data-copy="Lead" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه ACH</span><span class="dn-l" data-l="en">ACH routing</span></span><span class="dn-v dn-v--code" dir="ltr">101019644</span></div>
+            <button class="dn-copy" type="button" data-copy="101019644" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه الحوالة</span><span class="dn-l" data-l="en">Wire routing</span></span><span class="dn-v dn-v--code" dir="ltr">101019644</span></div>
+            <button class="dn-copy" type="button" data-copy="101019644" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">نوع الحساب</span><span class="dn-l" data-l="en">Account type</span></span><span class="dn-v dn-v--code" dir="ltr">Checking</span></div>
+            <button class="dn-copy" type="button" data-copy="Checking" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان البنك</span><span class="dn-l" data-l="en">Bank address</span></span><span class="dn-v" dir="ltr">1801 Main St., Kansas City, MO 64108</span></div>
+            <button class="dn-copy" type="button" data-copy="1801 Main St., Kansas City, MO 64108" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+        </article>
+        <article class="dn-cc">
+          <div class="dn-cc-head"><span class="dn-cur">GBP</span><span class="dn-cur-name"><span class="dl-l" data-l="ar">جنيه إسترليني</span><span class="dl-l" data-l="en">Pound sterling</span><span class="dl-l" data-l="fr">Livre sterling</span><span class="dl-l" data-l="de">Pfund Sterling</span></span></div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">اسم الحساب</span><span class="dn-l" data-l="en">Account name</span></span><span class="dn-v" dir="ltr">Abram Merzik fangary Khalil</span></div>
+            <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">69450916</span></div>
+            <button class="dn-copy" type="button" data-copy="69450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">البنك</span><span class="dn-l" data-l="en">Bank</span></span><span class="dn-v" dir="ltr">Clear Junction Limited</span></div>
+            <button class="dn-copy" type="button" data-copy="Clear Junction Limited" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v dn-v--code" dir="ltr">04-13-07</span></div>
+            <button class="dn-copy" type="button" data-copy="04-13-07" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان البنك</span><span class="dn-l" data-l="en">Bank address</span></span><span class="dn-v" dir="ltr">4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</span></div>
+            <button class="dn-copy" type="button" data-copy="4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+        </article>
+        <article class="dn-cc">
+          <div class="dn-cc-head"><span class="dn-cur">EUR</span><span class="dn-cur-name"><span class="dl-l" data-l="ar">يورو</span><span class="dl-l" data-l="en">Euro</span><span class="dl-l" data-l="fr">Euro</span><span class="dl-l" data-l="de">Euro</span></span></div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">اسم الحساب</span><span class="dn-l" data-l="en">Account name</span></span><span class="dn-v" dir="ltr">Abram Merzik fangary Khalil</span></div>
+            <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">69450916</span></div>
+            <button class="dn-copy" type="button" data-copy="69450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">البنك</span><span class="dn-l" data-l="en">Bank</span></span><span class="dn-v" dir="ltr">Clear Junction Limited</span></div>
+            <button class="dn-copy" type="button" data-copy="Clear Junction Limited" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v dn-v--code" dir="ltr">04-13-07</span></div>
+            <button class="dn-copy" type="button" data-copy="04-13-07" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">SWIFT / BIC</span><span class="dn-l" data-l="en">SWIFT / BIC</span></span><span class="dn-v dn-v--code" dir="ltr">CLJUGB21XXX</span></div>
+            <button class="dn-copy" type="button" data-copy="CLJUGB21XXX" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">IBAN</span><span class="dn-l" data-l="en">IBAN</span></span><span class="dn-v dn-v--code" dir="ltr">GB55CLJU04130769450916</span></div>
+            <button class="dn-copy" type="button" data-copy="GB55CLJU04130769450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+          <div class="dn-field">
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان البنك</span><span class="dn-l" data-l="en">Bank address</span></span><span class="dn-v" dir="ltr">4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</span></div>
+            <button class="dn-copy" type="button" data-copy="4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
+          </div>
+        </article>
+      </div>
+      <p class="dn-note"><span class="dl-l" data-l="ar">الحوالة تُرسل باسم الحساب المكتوب في الكارت.</span><span class="dl-l" data-l="en">Transfers go to the account named in the card.</span><span class="dl-l" data-l="fr">Le virement est adressé au compte indiqué.</span><span class="dl-l" data-l="de">Überweisungen gehen an das benannte Konto.</span></p>
+    </div>
+  </div>
+
 <div id="pushCard" class="push-card" data-standalone="1" hidden></div>
+</div>
+<div id="menuScrim" class="menu-scrim" aria-hidden="true"></div>
+<div id="menuPanel" class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="menu-head">
+    <span class="menu-title" id="menuTitle"><span class="dl-l" data-l="ar">القائمة</span><span class="dl-l" data-l="en">Menu</span><span class="dl-l" data-l="fr">Menu</span><span class="dl-l" data-l="de">Menü</span></span>
+    <button id="menuClose" class="menu-close" type="button" aria-label="إغلاق" data-taria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+  </div>
+  <a class="menu-item" href="../">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 17.5h15"/></svg>
+    <span class="dl-l" data-l="ar">القاموس</span><span class="dl-l" data-l="en">Dictionary</span><span class="dl-l" data-l="fr">Dictionnaire</span><span class="dl-l" data-l="de">Wörterbuch</span>
+  </a>
+  <a class="menu-item" href="https://coptic-dictionary-bot.abr429701.workers.dev/learn-app/?v=2" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11.6V16c0 1.4 2.2 2.4 5 2.4s5-1 5-2.4v-4.4"/></svg>
+    <span class="dl-l" data-l="ar">تعلّم اللغة القبطية</span><span class="dl-l" data-l="en">Learn Coptic</span><span class="dl-l" data-l="fr">Apprendre le copte</span><span class="dl-l" data-l="de">Koptisch lernen</span>
+  </a>
+  <a class="menu-item" href="https://wa.me/201207829388" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 12a8.4 8.4 0 0 1-12.6 7.3L3.6 20.4l1.1-4.1A8.4 8.4 0 1 1 20.4 12z"/><path d="M8.9 8.6c.4 2.7 2.5 4.8 5.2 5.2"/></svg>
+    <span class="dl-l" data-l="ar">تواصل معنا</span><span class="dl-l" data-l="en">Contact us</span><span class="dl-l" data-l="fr">Contactez-nous</span><span class="dl-l" data-l="de">Kontakt</span>
+  </a>
 </div>
 <div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="shName">
   <div class="sheet">
@@ -295,7 +511,7 @@ html[lang="de"] .nm{font-size:15px}
   </div>
 </div>
 <script>
-var T = {"ar": {"title": "تحميل قاموس Ⲭⲏⲙⲓ — كل المنصات", "desc": "كل نسخ قاموس Ⲭⲏⲙⲓ القبطي في صفحة واحدة: أندرويد، آيفون، ويندوز، ماك، لينكس، وبوتات تيليجرام وواتساب وماسنجر.", "tagline": "القاموس القبطي — كل المنصات", "dl": "تحميل", "open": "فتح", "version": "الإصدار", "loading": "جارٍ التحميل", "guide": "طريقة التركيب", "video": "فيديو شرح جعله تطبيق", "langaria": "اللغة", "sub.dictionary": "القاموس", "sub.old": "اللغات القديمة", "n.android": "أندرويد", "n.iphone": "آيفون", "n.windows": "ويندوز", "n.macm1": "ماك M1", "n.macintel": "ماك Intel", "n.linux": "لينكس", "n.tg": "بوت تيليجرام", "n.ms": "بوت ماسنجر", "n.wa": "بوت واتساب", "n.tgold": "بوت تيليجرام", "n.site": "الموقع"}, "en": {"title": "Download the Ⲭⲏⲙⲓ Dictionary — every platform", "desc": "Every build of the Coptic Ⲭⲏⲙⲓ dictionary on one page: Android, iPhone, Windows, Mac, Linux, and the Telegram, WhatsApp and Messenger bots.", "tagline": "The Coptic Dictionary — every platform", "dl": "Download", "open": "Open", "version": "Version", "loading": "Downloading", "guide": "Install guide", "video": "App setup video", "langaria": "Language", "sub.dictionary": "Dictionary", "sub.old": "Old languages", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram bot", "n.ms": "Messenger bot", "n.wa": "WhatsApp bot", "n.tgold": "Telegram bot", "n.site": "Website"}, "fr": {"title": "Télécharger le dictionnaire Ⲭⲏⲙⲓ — toutes les plateformes", "desc": "Toutes les versions du dictionnaire copte Ⲭⲏⲙⲓ sur une page : Android, iPhone, Windows, Mac, Linux, et les bots Telegram, WhatsApp et Messenger.", "tagline": "Le dictionnaire copte — toutes les plateformes", "dl": "Télécharger", "open": "Ouvrir", "version": "Version", "loading": "Téléchargement", "guide": "Guide d'installation", "video": "Vidéo : en app", "langaria": "Langue", "sub.dictionary": "Dictionnaire", "sub.old": "Langues anciennes", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Bot Telegram", "n.ms": "Bot Messenger", "n.wa": "Bot WhatsApp", "n.tgold": "Bot Telegram", "n.site": "Site web"}, "de": {"title": "Das Ⲭⲏⲙⲓ Wörterbuch herunterladen — alle Plattformen", "desc": "Alle Versionen des koptischen Wörterbuchs Ⲭⲏⲙⲓ auf einer Seite: Android, iPhone, Windows, Mac, Linux und die Bots für Telegram, WhatsApp und Messenger.", "tagline": "Das koptische Wörterbuch — alle Plattformen", "dl": "Download", "open": "Öffnen", "version": "Version", "loading": "Wird geladen", "guide": "Anleitung", "video": "Video: als App", "langaria": "Sprache", "sub.dictionary": "Wörterbuch", "sub.old": "Alte Sprachen", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram-Bot", "n.ms": "Messenger-Bot", "n.wa": "WhatsApp-Bot", "n.tgold": "Telegram-Bot", "n.site": "Website"}};
+var T = {"ar": {"title": "تحميل قاموس Ⲭⲏⲙⲓ — كل المنصات", "desc": "كل نسخ قاموس Ⲭⲏⲙⲓ القبطي في صفحة واحدة: أندرويد، آيفون، ويندوز، ماك، لينكس، وبوتات تيليجرام وواتساب وماسنجر.", "tagline": "القاموس القبطي — كل المنصات", "dl": "تحميل", "open": "فتح", "version": "الإصدار", "loading": "جارٍ التحميل", "guide": "طريقة التركيب", "video": "فيديو شرح جعله تطبيق", "langaria": "اللغة", "menu": "القائمة", "close": "إغلاق", "donate": "تبرع", "sub.dictionary": "القاموس", "sub.old": "اللغات القديمة", "n.android": "أندرويد", "n.iphone": "آيفون", "n.windows": "ويندوز", "n.macm1": "ماك M1", "n.macintel": "ماك Intel", "n.linux": "لينكس", "n.tg": "بوت تيليجرام", "n.ms": "بوت ماسنجر", "n.wa": "بوت واتساب", "n.tgold": "بوت تيليجرام", "n.site": "الموقع"}, "en": {"title": "Download the Ⲭⲏⲙⲓ Dictionary — every platform", "desc": "Every build of the Coptic Ⲭⲏⲙⲓ dictionary on one page: Android, iPhone, Windows, Mac, Linux, and the Telegram, WhatsApp and Messenger bots.", "tagline": "The Coptic Dictionary — every platform", "dl": "Download", "open": "Open", "version": "Version", "loading": "Downloading", "guide": "Install guide", "video": "App setup video", "langaria": "Language", "menu": "Menu", "close": "Close", "donate": "Donate", "sub.dictionary": "Dictionary", "sub.old": "Old languages", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram bot", "n.ms": "Messenger bot", "n.wa": "WhatsApp bot", "n.tgold": "Telegram bot", "n.site": "Website"}, "fr": {"title": "Télécharger le dictionnaire Ⲭⲏⲙⲓ — toutes les plateformes", "desc": "Toutes les versions du dictionnaire copte Ⲭⲏⲙⲓ sur une page : Android, iPhone, Windows, Mac, Linux, et les bots Telegram, WhatsApp et Messenger.", "tagline": "Le dictionnaire copte — toutes les plateformes", "dl": "Télécharger", "open": "Ouvrir", "version": "Version", "loading": "Téléchargement", "guide": "Guide d'installation", "video": "Vidéo : en app", "langaria": "Langue", "menu": "Menu", "close": "Fermer", "donate": "Faire un don", "sub.dictionary": "Dictionnaire", "sub.old": "Langues anciennes", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Bot Telegram", "n.ms": "Bot Messenger", "n.wa": "Bot WhatsApp", "n.tgold": "Bot Telegram", "n.site": "Site web"}, "de": {"title": "Das Ⲭⲏⲙⲓ Wörterbuch herunterladen — alle Plattformen", "desc": "Alle Versionen des koptischen Wörterbuchs Ⲭⲏⲙⲓ auf einer Seite: Android, iPhone, Windows, Mac, Linux und die Bots für Telegram, WhatsApp und Messenger.", "tagline": "Das koptische Wörterbuch — alle Plattformen", "dl": "Download", "open": "Öffnen", "version": "Version", "loading": "Wird geladen", "guide": "Anleitung", "video": "Video: als App", "langaria": "Sprache", "menu": "Menü", "close": "Schließen", "donate": "Spenden", "sub.dictionary": "Wörterbuch", "sub.old": "Alte Sprachen", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram-Bot", "n.ms": "Messenger-Bot", "n.wa": "WhatsApp-Bot", "n.tgold": "Telegram-Bot", "n.site": "Website"}};
 var LANG = 'ar';
 function __t(k){ return (T[LANG] && T[LANG][k]) || (T.ar && T.ar[k]) || ''; }
 function __apply(lang){
@@ -317,12 +533,6 @@ function __apply(lang){
   }
   var tas2 = document.querySelectorAll('[data-taria]');
   for(i=0;i<tas2.length;i++){ tas2[i].setAttribute('aria-label', __t(tas2[i].getAttribute('data-taria'))); }
-  var bs = document.querySelectorAll('.lang button');
-  for(i=0;i<bs.length;i++){
-    var on = bs[i].getAttribute('data-lang') === lang;
-    bs[i].classList.toggle('on', on);
-    bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
   var tt = __t('title');
   if(tt) document.title = tt;
   var d = document.querySelector('meta[name="description"]');
@@ -330,12 +540,39 @@ function __apply(lang){
   if(d && dd) d.setAttribute('content', dd);
   if(window.__onLang) window.__onLang(lang);
 }
-document.addEventListener('click', function(ev){
-  var b = ev.target && ev.target.closest ? ev.target.closest('.lang button[data-lang]') : null;
-  if(!b) return;
-  __apply(b.getAttribute('data-lang'));
-}, false);
-__apply('ar');
+/* اللغة بقت جاية من اختياره في القاموس (نفس المفتاح اللي الصفحة الرئيسية بتحفظه) */
+(function(){
+  var l = 'ar';
+  try{
+    var saved = JSON.parse(localStorage.getItem('khmi-lang'));
+    if(saved && T[saved]) l = saved;
+  }catch(e){}
+  __apply(l);
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById('menuPanel'), scrim=document.getElementById('menuScrim'),
+      btn=document.getElementById('menuButton'), closeBtn=document.getElementById('menuClose');
+  if(!panel || !btn) return;
+  function isOpen(){ return panel.classList.contains('is-open'); }
+  function open(){
+    if(isOpen()) return;
+    panel.classList.add('is-open'); scrim.classList.add('is-open');
+    document.body.classList.add('menu-open'); btn.setAttribute('aria-expanded','true');
+    if(closeBtn) closeBtn.focus();
+  }
+  function shut(){
+    if(!isOpen()) return;
+    panel.classList.remove('is-open'); scrim.classList.remove('is-open');
+    document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded','false');
+    btn.focus();
+  }
+  btn.addEventListener('click', function(ev){ ev.preventDefault(); if(isOpen()) shut(); else open(); });
+  if(closeBtn) closeBtn.addEventListener('click', shut);
+  if(scrim) scrim.addEventListener('click', shut);
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') shut(); });
+})();
 </script>
 <script>
 var DL = {"android": {"key": "n.android", "name": "أندرويد", "version": "1.3.1", "kind": "APK", "size": "71.7 MB", "steps": ["استنى التحميل يخلص — هتلاقي شريط التحميل فوق.", "افتح الملف من مجلد التنزيلات.", "اضغط تثبيت."], "note": "أول مرة أندرويد ممكن يسألك تسمح بالتثبيت من المصدر ده: اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، وبعدها ارجع واضغط تثبيت.", "url": "https://is.gd/copticdictionary", "page": "download-android", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M4.2 17.5a7.8 7.8 0 0 1 15.6 0z\"/><path d=\"M7.4 9.1 5.9 6.2M16.6 9.1l1.5-2.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"9.4\" cy=\"13.6\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"14.6\" cy=\"13.6\" r=\"1.05\" fill=\"#fff\"/></svg>"}, "windows": {"key": "n.windows", "name": "ويندوز", "version": "1.0.22", "kind": "ZIP — 64-bit", "size": "18.5 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط.", "فك الضغط وشغّل البرنامج."], "note": "ويندوز ممكن يحذّرك إن التطبيق غير معروف: اضغط «More info» وبعدها «Run anyway».", "url": "https://is.gd/khmi_windows", "page": "download-windows", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.2 5.6 11 4.5v6.9H3.2zM12 4.4l8.8-1.2v8.2H12zM3.2 12.6H11v6.9l-7.8-1.1zM12 12.6h8.8v8.2L12 19.6z\"/></svg>"}, "mac-m1": {"key": "n.macm1", "name": "ماك M1", "version": "1.0.22", "kind": "ZIP — Apple Silicon", "size": "18.6 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط — هتلاقي التطبيق جواه.", "اسحب التطبيق على مجلد Applications."], "note": "أول مرة ماك ممكن يمنع الفتح: كليك يمين على التطبيق واختار Open.", "url": "https://is.gd/khmi_mac_m1", "page": "download-mac-m1", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z\"/><path d=\"M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z\"/></svg>"}, "mac-intel": {"key": "n.macintel", "name": "ماك Intel", "version": "1.0.22", "kind": "ZIP — Intel", "size": "18.8 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط — هتلاقي التطبيق جواه.", "اسحب التطبيق على مجلد Applications."], "note": "أول مرة ماك ممكن يمنع الفتح: كليك يمين على التطبيق واختار Open.", "url": "https://is.gd/khmi_mac_intel", "page": "download-mac-intel", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z\"/><path d=\"M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z\"/></svg>"}, "linux": {"key": "n.linux", "name": "لينكس", "version": "1.0.22", "kind": "ZIP — 64-bit", "size": "19.2 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط.", "فك الضغط وشغّل الملف اللي جوه."], "note": "لو الملف مش بيفتح: كليك يمين عليه، Properties ثم Permissions، وفعّل «Allow executing file as program».", "url": "https://is.gd/khmi_linux", "page": "download-linux", "mark": "<svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 2.3c-1.95 0-3.15 1.45-3.15 3.4 0 1.05.3 1.75.3 2.4 0 1.2-1.95 2.65-2.65 4.4-.8 1.85.05 3.4 1.35 3.7.5.1 1.05.05 1.5-.05.4 1 1.4 1.65 2.65 1.65s2.25-.65 2.65-1.65c.45.1 1 .15 1.5.05 1.3-.3 2.15-1.85 1.35-3.7-.7-1.75-2.65-3.2-2.65-4.4 0-.65.3-1.35.3-2.4 0-1.95-1.2-3.4-3.15-3.4z\"/><circle cx=\"10.55\" cy=\"5.5\" r=\".95\" fill=\"#fff\"/><circle cx=\"13.45\" cy=\"5.5\" r=\".95\" fill=\"#fff\"/><path d=\"M11.05 7.05h1.9L12 8.5z\" fill=\"#e6b13a\"/><ellipse cx=\"10.15\" cy=\"18.75\" rx=\"1.35\" ry=\".75\" fill=\"#e6b13a\"/><ellipse cx=\"13.85\" cy=\"18.75\" rx=\"1.35\" ry=\".75\" fill=\"#e6b13a\"/></svg>"}};
@@ -414,5 +651,25 @@ var DL = {"android": {"key": "n.android", "name": "أندرويد", "version": "
 </script>
 <script>window.__KHMI_DL="a[data-dl]";</script>
 <script type="module" src="../js/push.js?b=__B__"></script>
+<script src="../js/donate.js?b=__B__" defer></script>
+<section class="dl-close" aria-labelledby="dlCloseTitle">
+  <div class="dl-close-card">
+    <h2 class="dl-close-title" id="dlCloseTitle"><span class="dl-l" data-l="ar">تواصل معنا</span><span class="dl-l" data-l="en">Get in touch</span><span class="dl-l" data-l="fr">Contactez-nous</span><span class="dl-l" data-l="de">Kontakt</span></h2>
+    <p class="dl-close-sub"><span class="dl-l" data-l="ar">لو عندك سؤال أو اقتراح، كلّمنا على أي قناة من دول.</span><span class="dl-l" data-l="en">A question or a suggestion? Write to us on any of these.</span><span class="dl-l" data-l="fr">Une question, une suggestion ? Écrivez-nous sur l'un de ces canaux.</span><span class="dl-l" data-l="de">Fragen oder Vorschläge? Schreiben Sie uns über einen dieser Kanäle.</span></p>
+    <div class="dl-contact">
+      <a class="dl-c dl-c--wa" href="https://wa.me/201207829388" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A7.9 7.9 0 1 1 12 19.9z"/><path d="M16.6 14.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.3-.7-1.8-1.2-.5-.5-.9-1.1-1.2-1.8-.1-.2-.1-.4.1-.5.2-.2.8-.6 1-.8.2-.2.2-.4.1-.6-.1-.2-.7-1.4-.8-1.6-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1.1 1.6-1 2.6.1 1.3.6 2.5 1.5 3.4.9.9 2.1 1.4 3.4 1.5 1 .1 1.9-.3 2.6-1 .2-.2.3-.5.3-.7v-.5c0-.2-.1-.4-.3-.5z"/></svg><span>WhatsApp</span></a>
+      <a class="dl-c dl-c--tg" href="https://telegram.me/Abraam55" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.4 2.9 11.6c-.9.4-.9 1.6.1 1.9l4.5 1.4 1.7 5.4c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.6.5 1.5.1 1.7-.6l3-15.4c.2-.9-.7-1.6-1.7-1.3zM9.6 14.2l8.6-6.1-6.9 7.1-.2 3z"/></svg><span>Telegram</span></a>
+      <a class="dl-c dl-c--fb" href="https://www.facebook.com/profile.php?id=61574169939115" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg><span>Facebook</span></a>
+    </div>
+    <div class="dl-donate">
+      <button id="donateButton" class="donate-btn" type="button" aria-haspopup="dialog" aria-controls="donatePanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>
+        <span class="donate-btn-text"><span class="dl-l" data-l="ar">تبرع</span><span class="dl-l" data-l="en">Donate</span><span class="dl-l" data-l="fr">Faire un don</span><span class="dl-l" data-l="de">Spenden</span></span>
+      </button>
+      <p class="dl-donate-note"><span class="dl-l" data-l="ar">دعمك بيساعدنا نكمل: السيرفرات، تسجيل النطق، وتطبيقات الموبايل.</span><span class="dl-l" data-l="en">Your support keeps the work going: servers, audio recordings and the mobile apps.</span><span class="dl-l" data-l="fr">Votre soutien fait vivre le projet : serveurs, enregistrements audio et applications mobiles.</span><span class="dl-l" data-l="de">Ihre Unterstützung hält das Projekt am Laufen: Server, Audioaufnahmen und die mobilen Apps.</span></p>
+    </div>
+    <p class="dl-close-foot"><span class="dl-l" data-l="ar">© 2026 قاموس Ⲭⲏⲙⲓ القبطي — كل الحقوق محفوظة.</span><span class="dl-l" data-l="en">© 2026 Ⲭⲏⲙⲓ Coptic Dictionary — All rights reserved.</span><span class="dl-l" data-l="fr">© 2026 Dictionnaire copte Ⲭⲏⲙⲓ — Tous droits réservés.</span><span class="dl-l" data-l="de">© 2026 Koptisches Wörterbuch Ⲭⲏⲙⲓ — Alle Rechte vorbehalten.</span></p>
+  </div>
+</section>
 </body>
 </html>

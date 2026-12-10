@@ -117,6 +117,7 @@ cpSync("google8ced0966e1c18dd9.html", `${OUT}/google8ced0966e1c18dd9.html`); // 
 if (existsSync("mac.html")) cpSync("mac.html", `${OUT}/mac.html`); // Mac Gatekeeper help page
 if (existsSync("about.html")) cpSync("about.html", `${OUT}/about.html`); // About page (Neocities parity)
 if (existsSync("learn.html")) cpSync("learn.html", `${OUT}/learn.html`); // Learn intro page (Neocities parity)
+if (existsSync("iphone/index.html")) { mkdirSync(`${OUT}/iphone`, { recursive: true }); cpSync("iphone/index.html", `${OUT}/iphone/index.html`); } // /iphone/ redirect to the app (Neocities parity)
 if (existsSync("install-mac.sh")) cpSync("install-mac.sh", `${OUT}/install-mac.sh`); // Mac one-line installer (curl, no quarantine)
 cpSync("sitemap-test.xml", `${OUT}/sitemap-test.xml`); // temporary fetch diagnostic
 for (const dir of ["fonts", "assets", "audio-human", "audio-appscript"]) if (existsSync(dir)) cpSync(dir, `${OUT}/${dir}`, { recursive: true });
@@ -124,5 +125,12 @@ writeFileSync(`${OUT}/index.html`, readFileSync("index.html", "utf8").replaceAll
 mkdirSync(`${OUT}/downloads`, { recursive: true });
 writeFileSync(`${OUT}/downloads/index.html`, readFileSync("downloads/index.html", "utf8").replaceAll("__B__", B));
 cpSync("sw.js", `${OUT}/downloads/sw.js`); // push.js on /downloads/ registers sw.js relative to the page
+// صفحات التحميل لكل نظام (منقولة من Neocities): كل صفحة في مجلدها تحت /downloads/
+for (const dir of readdirSync("downloads", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+  mkdirSync(`${OUT}/downloads/${dir}`, { recursive: true });
+  for (const file of readdirSync(`downloads/${dir}`)) {
+    writeFileSync(`${OUT}/downloads/${dir}/${file}`, readFileSync(`downloads/${dir}/${file}`, "utf8").replaceAll("__B__", B));
+  }
+}
 writeFileSync(`${OUT}/.nojekyll`, "");
 console.log(`build=${B} records=${records.length} tokens=${tokenMap.size} shards=${keys.length} indexBytes=${bytes} detailBlocks=${Object.keys(details).length} v=${hash}`);

@@ -1,3 +1,19 @@
+/* ===== مفتاح كارت "كلمة اليوم" =====
+   عشان الكارت يرجع زي ما كان: خلي القيمة دي true وبس. الماركب والسكربت بتاعه زي ما هما. */
+var SHOW_WORD_OF_DAY = false;
+(function () {
+  if (SHOW_WORD_OF_DAY) return;
+  document.documentElement.classList.add("no-wotd");
+})();
+
+/* ===== مفتاح "عمليات البحث الأخيرة" =====
+   عشان البلوك يرجع: خلي القيمة دي true وبس. */
+var SHOW_RECENT_SEARCHES = false;
+(function () {
+  if (SHOW_RECENT_SEARCHES) return;
+  document.documentElement.classList.add("no-recent");
+})();
+
 /* ===== تبرع / Donate — فتح اللوحة + أزرار النسخ ===== */
 (function () {
   "use strict";
