@@ -669,7 +669,7 @@ function refreshChrome() {
   menuButton.setAttribute("aria-label", t("menu"));
   menuButton.title = t("menu");
   $("notificationsMenuLabel").textContent = t("notificationsMenu");
-  $("contactLabel").textContent = t("contactUs"); $("waLink").textContent = t("whatsapp"); $("tgContactLink").textContent = t("telegramContact");
+  $("contactLabel").textContent = t("contactUs");
   toTop.setAttribute("aria-label", t("toTop"));
   toTop.title = t("toTop");
   if (count()) $("entryCount").textContent = t("entriesCount", { n: count().toLocaleString(t("dateLocale")) });
