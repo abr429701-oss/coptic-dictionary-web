@@ -10,10 +10,16 @@ const humanAudioReady = fetch(`${HUMAN_AUDIO}/manifest.json`).then((response) =>
 const SHEET_ID = "17n8MgiCIe4xVRXqM7W74zCSeqwo6pX8L-Pj2wSsl0ek";
 const APP_SHEET_ID = "1kZKjF2KDsGT0HslGSenN-pDTzx4FpX0QDPqX0ZOnriY";
 const APP_CONFIG_URL = `https://docs.google.com/spreadsheets/d/${APP_SHEET_ID}/gviz/tq?tqx=out:json&sheet=APP_CONFIG&range=B:B`;
-const NOTIFICATIONS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out%3Acsv&sheet=bot&range=B2%3AB`;
+const notifUrl = (tab, range) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out%3Acsv&sheet=${encodeURIComponent(tab)}&range=${range}`;
+const NOTIFICATION_SOURCES = [
+  { tab: "send", url: notifUrl("send", "A1%3AE") },
+  { tab: "إشعارات", url: notifUrl("إشعارات", "A1%3AE") },
+  { tab: "bot", url: notifUrl("bot", "B2%3AB") }
+];
 const KEYS = [
-  ["ⲁ","ⲃ","ⲅ","ⲇ","ⲉ","ⲋ"], ["ⲍ","ⲏ","ⲑ","ⲓ","ⲕ","ⲗ"], ["ⲙ","ⲛ","ⲝ","ⲟ","ⲡ","ⲣ"],
-  ["ⲥ","ⲧ","ⲩ","ⲫ","ⲭ","ⲯ"], ["ⲱ","ϣ","ϥ","ϧ","ϩ","ϫ"], ["ϭ","ϯ","ⳉ","̀"]
+  ["ⲁ","ⲃ","ⲅ","ⲇ","ⲉ","ⲋ","ⲍ","ⲏ","ⲑ","ⲓ","ⲕ"],
+  ["ⲗ","ⲙ","ⲛ","ⲝ","ⲟ","ⲡ","ⲣ","ⲥ","ⲧ","ⲩ","ⲫ"],
+  ["ⲭ","ⲯ","ⲱ","ϣ","ϥ","ϧ","ϩ","ϫ","ϭ","ϯ","ⳉ"]
 ];
 const $ = (id) => document.getElementById(id);
 const input = $("wordInput"), form = $("searchForm"), clearButton = $("clearButton");
@@ -24,10 +30,10 @@ const store = {
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing */ } }
 };
 const I18N = {
-  ar: { searchPlaceholder:"اكتب كلمة للبحث…", searchButton:"ابحث", searchHeading:"من كلمةٍ إلى حكاية", loading:"جاري البحث…", enterWord:"الرجاء إدخال كلمة للبحث!", results:"{n} نتيجة", resultOne:"نتيجة واحدة", noResult:"الكلمة غير موجودة حاليًا؛ ستتم الإضافة قريبًا.", searchError:"حدث خطأ في البحث؛ تحقق من الاتصال وحاول مرة أخرى.", detailError:"تعذّر تحميل تفاصيل المدخل.", moreResults:"اضغط لمعرفة المزيد من المعاني　⌄", backToResults:"رجوع إلى النتائج", fieldWord:"الكلمة", fieldMeaning:"المعنى", fieldKind:"النوع", fieldOrigin:"الأصل", audioUnavailable:"لا يتوفر ملف صوت للتنزيل لهذا المدخل.", audioPlayError:"تعذّر تشغيل الملف الصوتي؛ جرّب النطق الآلي.", speechUnavailable:"لا يتوفر نطق لهذا المدخل.", copied:"تم نسخ النص", copyError:"تعذّر النسخ", shareError:"تعذّر إنشاء بطاقة المشاركة؛ حاول مرة أخرى.", shareToolError:"تعذّر تحميل أداة إنشاء الصورة.", learnLink:"🤖 بوت تيليجرام — القاموس القبطي", footerDesc:"القاموس القبطي Ⲭⲏⲙⲓ هو أول قاموس قبطي ناطق على الإنترنت، وسيفيدك كثيراً على تحسين لغتك القبطية، نتمنى لك تجربة فريدة.", downloadApp:"📱 حمّل تطبيق القاموس", qrTitle:"حمّل تطبيق القاموس على الموبايل", qrHint:"امسح الباركود بالكاميرا لتحميل التطبيق", directDownload:"أو اضغط هنا للتحميل المباشر ↓", qrError:"تعذّر جلب رابط التحميل.", qrLoading:"جاري التحميل…", newNotification:"هناك إشعار جديد!", notificationsTitle:"الإشعارات الجديدة", skip:"انتقل إلى البحث", brandCaption:"ⲭⲏⲙⲓ · القاموس القبطي", shareTitle:"القاموس القبطي · ⲭⲏⲙⲓ", dateLocale:"ar-EG", wotdLabel:"كلمة اليوم", recentLabel:"عمليات البحث الأخيرة", recentClear:"مسح", entriesCount:"{n} مدخل في القاموس", themeDark:"الوضع الليلي", themeLight:"الوضع النهاري", toTop:"العودة للأعلى", menu:"القائمة", notificationsMenu:"الإشعارات", fieldGreek:"الكلمة اليونانية", fieldUsage:"طريقة الاستخدام", fieldArabic:"بالعربية", shareCardTitle:"مشاركة بطاقة صورة", copyMeaning:"نسخ المعنى", audioPlay:"تشغيل/إيقاف النطق", audioMute:"كتم الصوت", audioVolume:"مستوى الصوت", audioPosition:"موضع التشغيل", audioDownload:"تنزيل الصوت", kbBackspace:"⌫ حذف", kbClear:"مسح الكل", kbClose:"إغلاق", notificationsLoading:"جاري تحميل الإشعارات…", notificationsError:"تعذّر تحميل الإشعارات الآن.", notificationsEmpty:"لا توجد إشعارات جديدة", dictLoadError:"تعذّر تحميل القاموس؛ تحقق من الاتصال ثم أعد تحميل الصفحة.", shareApp:"حمّل تطبيق القاموس القبطي", contactUs:"تواصل معنا", whatsapp:"💬 واتساب", telegramContact:"✈️ تيليجرام" },
-  en: { searchPlaceholder:"Type a word to search…", searchButton:"Search", searchHeading:"From a word to a story", loading:"Searching…", enterWord:"Please enter a word to search!", results:"{n} results", resultOne:"1 result", noResult:"This word is not yet available; it will be added soon.", searchError:"Search error; check your connection and try again.", detailError:"Could not load entry details.", moreResults:"Tap for more meanings　⌄", backToResults:"Back to results", fieldWord:"Word", fieldMeaning:"Meaning", fieldKind:"Type", fieldOrigin:"Origin", audioUnavailable:"No audio file available for download for this entry.", audioPlayError:"Could not play the audio; try text-to-speech.", speechUnavailable:"No pronunciation available for this entry.", copied:"Text copied", copyError:"Copy failed", shareError:"Could not create share card; try again.", shareToolError:"Could not load the image tool.", learnLink:"🤖 Telegram Bot — Coptic Dictionary", footerDesc:"Coptic Dictionary Ⲭⲏⲙⲓ is the first spoken Coptic dictionary on the internet. It will help you improve your Coptic. We wish you a unique experience.", downloadApp:"📱 Download the Dictionary App", qrTitle:"Download the Dictionary App", qrHint:"Scan the QR code with your camera to download the app", directDownload:"Or click here for direct download ↓", qrError:"Could not fetch the download link.", qrLoading:"Loading…", newNotification:"New notification!", notificationsTitle:"New notifications", skip:"Skip to search", brandCaption:"ⲭⲏⲙⲓ · Coptic Dictionary", shareTitle:"Coptic Dictionary · ⲭⲏⲙⲓ", dateLocale:"en-GB", wotdLabel:"Word of the day", recentLabel:"Recent searches", recentClear:"Clear", entriesCount:"{n} dictionary entries", themeDark:"Dark mode", themeLight:"Light mode", toTop:"Back to top", menu:"Menu", notificationsMenu:"Notifications", fieldGreek:"Greek word", fieldUsage:"Usage", fieldArabic:"Arabic", shareCardTitle:"Share as image", copyMeaning:"Copy meaning", audioPlay:"Play or pause pronunciation", audioMute:"Mute", audioVolume:"Volume", audioPosition:"Playback position", audioDownload:"Download audio", kbBackspace:"⌫ Delete", kbClear:"Clear all", kbClose:"Close", notificationsLoading:"Loading notifications…", notificationsError:"Could not load notifications right now.", notificationsEmpty:"No new notifications", dictLoadError:"Could not load the dictionary; check your connection and reload the page.", shareApp:"Get the Coptic Dictionary app", contactUs:"Contact us", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" },
-  fr: { searchPlaceholder:"Tapez un mot à rechercher…", searchButton:"Rechercher", searchHeading:"D'un mot à une histoire", loading:"Recherche…", enterWord:"Veuillez saisir un mot à rechercher !", results:"{n} résultats", resultOne:"1 résultat", noResult:"Ce mot n'est pas encore disponible ; il sera bientôt ajouté.", searchError:"Erreur de recherche ; vérifiez votre connexion et réessayez.", detailError:"Impossible de charger les détails de l'entrée.", moreResults:"Appuyez pour plus de sens　⌄", backToResults:"Retour aux résultats", fieldWord:"Mot", fieldMeaning:"Sens", fieldKind:"Type", fieldOrigin:"Origine", audioUnavailable:"Aucun fichier audio disponible pour cette entrée.", audioPlayError:"Impossible de lire l'audio ; essayez la synthèse vocale.", speechUnavailable:"Aucune prononciation disponible.", copied:"Texte copié", copyError:"Échec de la copie", shareError:"Impossible de créer la carte de partage ; réessayez.", shareToolError:"Impossible de charger l'outil d'image.", learnLink:"🤖 Bot Telegram — Dictionnaire copte", footerDesc:"Le Dictionnaire copte Ⲭⲏⲙⲓ est le premier dictionnaire copte parlé sur Internet. Il vous aidera à améliorer votre copte. Nous vous souhaitons une expérience unique.", downloadApp:"📱 Télécharger l'application", qrTitle:"Télécharger l'application du dictionnaire", qrHint:"Scannez le code QR avec votre appareil photo pour télécharger l'application", directDownload:"Ou cliquez ici pour le téléchargement direct ↓", qrError:"Impossible de récupérer le lien de téléchargement.", qrLoading:"Chargement…", newNotification:"Nouvelle notification !", notificationsTitle:"Nouvelles notifications", skip:"Aller à la recherche", brandCaption:"ⲭⲏⲙⲓ · Dictionnaire copte", shareTitle:"Dictionnaire copte · ⲭⲏⲙⲓ", dateLocale:"fr-FR", wotdLabel:"Mot du jour", recentLabel:"Recherches récentes", recentClear:"Effacer", entriesCount:"{n} entrées dans le dictionnaire", themeDark:"Mode sombre", themeLight:"Mode clair", toTop:"Haut de page", menu:"Menu", notificationsMenu:"Notifications", fieldGreek:"Mot grec", fieldUsage:"Emploi", fieldArabic:"En arabe", shareCardTitle:"Partager en image", copyMeaning:"Copier le sens", audioPlay:"Lire ou mettre en pause la prononciation", audioMute:"Couper le son", audioVolume:"Volume", audioPosition:"Position de lecture", audioDownload:"Télécharger l'audio", kbBackspace:"⌫ Effacer", kbClear:"Tout effacer", kbClose:"Fermer", notificationsLoading:"Chargement des notifications…", notificationsError:"Impossible de charger les notifications pour le moment.", notificationsEmpty:"Aucune nouvelle notification", dictLoadError:"Impossible de charger le dictionnaire ; vérifiez votre connexion puis rechargez la page.", shareApp:"Téléchargez l'application du dictionnaire copte", contactUs:"Nous contacter", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" },
-  de: { searchPlaceholder:"Wort zum Suchen eingeben…", searchButton:"Suchen", searchHeading:"Von einem Wort zu einer Geschichte", loading:"Suche…", enterWord:"Bitte geben Sie ein Suchwort ein!", results:"{n} Ergebnisse", resultOne:"1 Ergebnis", noResult:"Dieses Wort ist noch nicht verfügbar; es wird bald hinzugefügt.", searchError:"Suchfehler; Verbindung prüfen und erneut versuchen.", detailError:"Details konnten nicht geladen werden.", moreResults:"Tippen für weitere Bedeutungen　⌄", backToResults:"Zurück zu den Ergebnissen", fieldWord:"Wort", fieldMeaning:"Bedeutung", fieldKind:"Typ", fieldOrigin:"Herkunft", audioUnavailable:"Keine Audiodatei zum Download verfügbar.", audioPlayError:"Audio konnte nicht abgespielt werden; Sprachsynthese versuchen.", speechUnavailable:"Keine Aussprache verfügbar.", copied:"Text kopiert", copyError:"Kopieren fehlgeschlagen", shareError:"Share-Karte konnte nicht erstellt werden.", shareToolError:"Bildtool konnte nicht geladen werden.", learnLink:"🤖 Telegram-Bot — Koptisches Wörterbuch", footerDesc:"Das Koptische Wörterbuch Ⲭⲏⲙⲓ ist das erste gesprochene koptische Wörterbuch im Internet. Es hilft Ihnen, Ihr Koptisch zu verbessern. Wir wünschen Ihnen ein einzigartiges Erlebnis.", downloadApp:"📱 App herunterladen", qrTitle:"Wörterbuch-App herunterladen", qrHint:"Scannen Sie den QR-Code mit der Kamera, um die App herunterzuladen", directDownload:"Oder hier klicken für Direktdownload ↓", qrError:"Download-Link konnte nicht abgerufen werden.", qrLoading:"Laden…", newNotification:"Neue Benachrichtigung!", notificationsTitle:"Neue Benachrichtigungen", skip:"Zur Suche springen", brandCaption:"ⲭⲏⲙⲓ · Koptisches Wörterbuch", shareTitle:"Koptisches Wörterbuch · ⲭⲏⲙⲓ", dateLocale:"de-DE", wotdLabel:"Wort des Tages", recentLabel:"Letzte Suchen", recentClear:"Löschen", entriesCount:"{n} Einträge im Wörterbuch", themeDark:"Dunkelmodus", themeLight:"Hellmodus", toTop:"Nach oben", menu:"Menü", notificationsMenu:"Benachrichtigungen", fieldGreek:"Griechisches Wort", fieldUsage:"Verwendung", fieldArabic:"Auf Arabisch", shareCardTitle:"Als Bild teilen", copyMeaning:"Bedeutung kopieren", audioPlay:"Aussprache abspielen oder pausieren", audioMute:"Stummschalten", audioVolume:"Lautstärke", audioPosition:"Wiedergabeposition", audioDownload:"Audio herunterladen", kbBackspace:"⌫ Löschen", kbClear:"Alles löschen", kbClose:"Schließen", notificationsLoading:"Benachrichtigungen werden geladen…", notificationsError:"Benachrichtigungen konnten gerade nicht geladen werden.", notificationsEmpty:"Keine neuen Benachrichtigungen", dictLoadError:"Das Wörterbuch konnte nicht geladen werden; Verbindung prüfen und Seite neu laden.", shareApp:"Koptisches Wörterbuch als App laden", contactUs:"Kontakt", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" }
+  ar: { searchPlaceholder:"اكتب كلمة للبحث…", searchButton:"ابحث", searchHeading:"من كلمةٍ إلى حكاية", loading:"جاري البحث…", enterWord:"الرجاء إدخال كلمة للبحث!", results:"{n} نتيجة", resultOne:"نتيجة واحدة", noResult:"الكلمة غير موجودة حاليًا؛ ستتم الإضافة قريبًا.", searchError:"حدث خطأ في البحث؛ تحقق من الاتصال وحاول مرة أخرى.", detailError:"تعذّر تحميل تفاصيل المدخل.", moreResults:"اضغط لمعرفة المزيد من المعاني　⌄", backToResults:"رجوع إلى النتائج", fieldWord:"الكلمة", fieldMeaning:"المعنى", fieldKind:"النوع", fieldOrigin:"الأصل", audioUnavailable:"لا يتوفر ملف صوت للتنزيل لهذا المدخل.", audioPlayError:"تعذّر تشغيل الملف الصوتي؛ جرّب النطق الآلي.", speechUnavailable:"لا يتوفر نطق لهذا المدخل.", copied:"تم نسخ النص", copyError:"تعذّر النسخ", shareError:"تعذّر إنشاء بطاقة المشاركة؛ حاول مرة أخرى.", shareToolError:"تعذّر تحميل أداة إنشاء الصورة.", learnLink:"🤖 بوت تيليجرام — القاموس القبطي", footerDesc:"القاموس القبطي Ⲭⲏⲙⲓ هو أول قاموس قبطي ناطق على الإنترنت، وسيفيدك كثيراً على تحسين لغتك القبطية، نتمنى لك تجربة فريدة.", downloadApp:"📱 حمّل تطبيق القاموس", qrTitle:"حمّل تطبيق القاموس على الموبايل", qrHint:"امسح الباركود بالكاميرا لتحميل التطبيق", directDownload:"أو اضغط هنا للتحميل المباشر ↓", qrError:"تعذّر جلب رابط التحميل.", qrLoading:"جاري التحميل…", newNotification:"هناك إشعار جديد!", notificationsTitle:"الإشعارات", skip:"انتقل إلى البحث", brandCaption:"ⲭⲏⲙⲓ · القاموس القبطي", shareTitle:"القاموس القبطي · ⲭⲏⲙⲓ", dateLocale:"ar-EG", wotdLabel:"كلمة اليوم", wotdPlay:"اسمعها ٣ مرات", recentLabel:"عمليات البحث الأخيرة", recentClear:"مسح", entriesCount:"{n} مدخل في القاموس", themeDark:"الوضع الليلي", themeLight:"الوضع النهاري", toTop:"العودة للأعلى", menu:"القائمة", notificationsMenu:"الإشعارات", fieldGreek:"الكلمة اليونانية", fieldUsage:"طريقة الاستخدام", fieldArabic:"بالعربية", shareCardTitle:"مشاركة بطاقة صورة", copyMeaning:"نسخ المعنى", audioPlay:"تشغيل/إيقاف النطق", audioMute:"كتم الصوت", audioVolume:"مستوى الصوت", audioPosition:"موضع التشغيل", audioDownload:"تنزيل الصوت", kbBackspace:"⌫ حذف", kbClear:"مسح الكل", kbClose:"إغلاق", notificationsLoading:"جاري تحميل الإشعارات…", notificationsError:"تعذّر تحميل الإشعارات الآن.", relNow:"الآن", relMinutes:"منذ {n} دقيقة", relHours:"منذ {n} ساعة", relDays:"منذ {n} يوم", notificationsEmpty:"لا توجد إشعارات جديدة", dictLoadError:"تعذّر تحميل القاموس؛ تحقق من الاتصال ثم أعد تحميل الصفحة.", shareApp:"حمّل تطبيق القاموس القبطي", contactUs:"تواصل معنا", whatsapp:"💬 واتساب", telegramContact:"✈️ تيليجرام" },
+  en: { searchPlaceholder:"Type a word to search…", searchButton:"Search", searchHeading:"From a word to a story", loading:"Searching…", enterWord:"Please enter a word to search!", results:"{n} results", resultOne:"1 result", noResult:"This word is not yet available; it will be added soon.", searchError:"Search error; check your connection and try again.", detailError:"Could not load entry details.", moreResults:"Tap for more meanings　⌄", backToResults:"Back to results", fieldWord:"Word", fieldMeaning:"Meaning", fieldKind:"Type", fieldOrigin:"Origin", audioUnavailable:"No audio file available for download for this entry.", audioPlayError:"Could not play the audio; try text-to-speech.", speechUnavailable:"No pronunciation available for this entry.", copied:"Text copied", copyError:"Copy failed", shareError:"Could not create share card; try again.", shareToolError:"Could not load the image tool.", learnLink:"🤖 Telegram Bot — Coptic Dictionary", footerDesc:"Coptic Dictionary Ⲭⲏⲙⲓ is the first spoken Coptic dictionary on the internet. It will help you improve your Coptic. We wish you a unique experience.", downloadApp:"📱 Download the Dictionary App", qrTitle:"Download the Dictionary App", qrHint:"Scan the QR code with your camera to download the app", directDownload:"Or click here for direct download ↓", qrError:"Could not fetch the download link.", qrLoading:"Loading…", newNotification:"New notification!", notificationsTitle:"Notifications", skip:"Skip to search", brandCaption:"ⲭⲏⲙⲓ · Coptic Dictionary", shareTitle:"Coptic Dictionary · ⲭⲏⲙⲓ", dateLocale:"en-GB", wotdLabel:"Word of the day", wotdPlay:"Play three times", recentLabel:"Recent searches", recentClear:"Clear", entriesCount:"{n} dictionary entries", themeDark:"Dark mode", themeLight:"Light mode", toTop:"Back to top", menu:"Menu", notificationsMenu:"Notifications", fieldGreek:"Greek word", fieldUsage:"Usage", fieldArabic:"Arabic", shareCardTitle:"Share as image", copyMeaning:"Copy meaning", audioPlay:"Play or pause pronunciation", audioMute:"Mute", audioVolume:"Volume", audioPosition:"Playback position", audioDownload:"Download audio", kbBackspace:"⌫ Delete", kbClear:"Clear all", kbClose:"Close", notificationsLoading:"Loading notifications…", notificationsError:"Could not load notifications right now.", relNow:"Just now", relMinutes:"{n} min ago", relHours:"{n} h ago", relDays:"{n} d ago", notificationsEmpty:"No new notifications", dictLoadError:"Could not load the dictionary; check your connection and reload the page.", shareApp:"Get the Coptic Dictionary app", contactUs:"Contact us", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" },
+  fr: { searchPlaceholder:"Tapez un mot à rechercher…", searchButton:"Rechercher", searchHeading:"D'un mot à une histoire", loading:"Recherche…", enterWord:"Veuillez saisir un mot à rechercher !", results:"{n} résultats", resultOne:"1 résultat", noResult:"Ce mot n'est pas encore disponible ; il sera bientôt ajouté.", searchError:"Erreur de recherche ; vérifiez votre connexion et réessayez.", detailError:"Impossible de charger les détails de l'entrée.", moreResults:"Appuyez pour plus de sens　⌄", backToResults:"Retour aux résultats", fieldWord:"Mot", fieldMeaning:"Sens", fieldKind:"Type", fieldOrigin:"Origine", audioUnavailable:"Aucun fichier audio disponible pour cette entrée.", audioPlayError:"Impossible de lire l'audio ; essayez la synthèse vocale.", speechUnavailable:"Aucune prononciation disponible.", copied:"Texte copié", copyError:"Échec de la copie", shareError:"Impossible de créer la carte de partage ; réessayez.", shareToolError:"Impossible de charger l'outil d'image.", learnLink:"🤖 Bot Telegram — Dictionnaire copte", footerDesc:"Le Dictionnaire copte Ⲭⲏⲙⲓ est le premier dictionnaire copte parlé sur Internet. Il vous aidera à améliorer votre copte. Nous vous souhaitons une expérience unique.", downloadApp:"📱 Télécharger l'application", qrTitle:"Télécharger l'application du dictionnaire", qrHint:"Scannez le code QR avec votre appareil photo pour télécharger l'application", directDownload:"Ou cliquez ici pour le téléchargement direct ↓", qrError:"Impossible de récupérer le lien de téléchargement.", qrLoading:"Chargement…", newNotification:"Nouvelle notification !", notificationsTitle:"Notifications", skip:"Aller à la recherche", brandCaption:"ⲭⲏⲙⲓ · Dictionnaire copte", shareTitle:"Dictionnaire copte · ⲭⲏⲙⲓ", dateLocale:"fr-FR", wotdLabel:"Mot du jour", wotdPlay:"Écouter trois fois", recentLabel:"Recherches récentes", recentClear:"Effacer", entriesCount:"{n} entrées dans le dictionnaire", themeDark:"Mode sombre", themeLight:"Mode clair", toTop:"Haut de page", menu:"Menu", notificationsMenu:"Notifications", fieldGreek:"Mot grec", fieldUsage:"Emploi", fieldArabic:"En arabe", shareCardTitle:"Partager en image", copyMeaning:"Copier le sens", audioPlay:"Lire ou mettre en pause la prononciation", audioMute:"Couper le son", audioVolume:"Volume", audioPosition:"Position de lecture", audioDownload:"Télécharger l'audio", kbBackspace:"⌫ Effacer", kbClear:"Tout effacer", kbClose:"Fermer", notificationsLoading:"Chargement des notifications…", notificationsError:"Impossible de charger les notifications pour le moment.", relNow:"À l'instant", relMinutes:"il y a {n} min", relHours:"il y a {n} h", relDays:"il y a {n} j", notificationsEmpty:"Aucune nouvelle notification", dictLoadError:"Impossible de charger le dictionnaire ; vérifiez votre connexion puis rechargez la page.", shareApp:"Téléchargez l'application du dictionnaire copte", contactUs:"Nous contacter", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" },
+  de: { searchPlaceholder:"Wort zum Suchen eingeben…", searchButton:"Suchen", searchHeading:"Von einem Wort zu einer Geschichte", loading:"Suche…", enterWord:"Bitte geben Sie ein Suchwort ein!", results:"{n} Ergebnisse", resultOne:"1 Ergebnis", noResult:"Dieses Wort ist noch nicht verfügbar; es wird bald hinzugefügt.", searchError:"Suchfehler; Verbindung prüfen und erneut versuchen.", detailError:"Details konnten nicht geladen werden.", moreResults:"Tippen für weitere Bedeutungen　⌄", backToResults:"Zurück zu den Ergebnissen", fieldWord:"Wort", fieldMeaning:"Bedeutung", fieldKind:"Typ", fieldOrigin:"Herkunft", audioUnavailable:"Keine Audiodatei zum Download verfügbar.", audioPlayError:"Audio konnte nicht abgespielt werden; Sprachsynthese versuchen.", speechUnavailable:"Keine Aussprache verfügbar.", copied:"Text kopiert", copyError:"Kopieren fehlgeschlagen", shareError:"Share-Karte konnte nicht erstellt werden.", shareToolError:"Bildtool konnte nicht geladen werden.", learnLink:"🤖 Telegram-Bot — Koptisches Wörterbuch", footerDesc:"Das Koptische Wörterbuch Ⲭⲏⲙⲓ ist das erste gesprochene koptische Wörterbuch im Internet. Es hilft Ihnen, Ihr Koptisch zu verbessern. Wir wünschen Ihnen ein einzigartiges Erlebnis.", downloadApp:"📱 App herunterladen", qrTitle:"Wörterbuch-App herunterladen", qrHint:"Scannen Sie den QR-Code mit der Kamera, um die App herunterzuladen", directDownload:"Oder hier klicken für Direktdownload ↓", qrError:"Download-Link konnte nicht abgerufen werden.", qrLoading:"Laden…", newNotification:"Neue Benachrichtigung!", notificationsTitle:"Benachrichtigungen", skip:"Zur Suche springen", brandCaption:"ⲭⲏⲙⲓ · Koptisches Wörterbuch", shareTitle:"Koptisches Wörterbuch · ⲭⲏⲙⲓ", dateLocale:"de-DE", wotdLabel:"Wort des Tages", wotdPlay:"Dreimal anhören", recentLabel:"Letzte Suchen", recentClear:"Löschen", entriesCount:"{n} Einträge im Wörterbuch", themeDark:"Dunkelmodus", themeLight:"Hellmodus", toTop:"Nach oben", menu:"Menü", notificationsMenu:"Benachrichtigungen", fieldGreek:"Griechisches Wort", fieldUsage:"Verwendung", fieldArabic:"Auf Arabisch", shareCardTitle:"Als Bild teilen", copyMeaning:"Bedeutung kopieren", audioPlay:"Aussprache abspielen oder pausieren", audioMute:"Stummschalten", audioVolume:"Lautstärke", audioPosition:"Wiedergabeposition", audioDownload:"Audio herunterladen", kbBackspace:"⌫ Löschen", kbClear:"Alles löschen", kbClose:"Schließen", notificationsLoading:"Benachrichtigungen werden geladen…", notificationsError:"Benachrichtigungen konnten gerade nicht geladen werden.", relNow:"Gerade eben", relMinutes:"vor {n} Min.", relHours:"vor {n} Std.", relDays:"vor {n} Tagen", notificationsEmpty:"Keine neuen Benachrichtigungen", dictLoadError:"Das Wörterbuch konnte nicht geladen werden; Verbindung prüfen und Seite neu laden.", shareApp:"Koptisches Wörterbuch als App laden", contactUs:"Kontakt", whatsapp:"💬 WhatsApp", telegramContact:"✈️ Telegram" }
 };
 let currentLang = "ar";
 const LEARNING_PORTAL_LABELS = {
@@ -561,6 +567,53 @@ async function loadWordOfDay() {
   }
   return null;
 }
+const WOTD_ICONS = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3.6L12 19V5L7.6 9H4z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="8" y="8" width="8" height="8" rx="1.6" fill="currentColor"/></svg>';
+const WOTD_PLAYS = 3, WOTD_GAP = 450;
+let wotdAudio = null, wotdTimer = 0, wotdDone = 0, wotdRunning = false;
+
+function wotdButton() { return document.querySelector("#wotd .wotd-play"); }
+function stopWotd() {
+  if (wotdTimer) { clearTimeout(wotdTimer); wotdTimer = 0; }
+  wotdRunning = false;
+  wotdDone = 0;
+  if (wotdAudio) { try { wotdAudio.pause(); wotdAudio.currentTime = 0; } catch {} wotdAudio.onended = null; }
+  const btn = wotdButton();
+  if (btn) { btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", t("wotdPlay")); }
+}
+function dropWotdControl() {
+  stopWotd();
+  wotdButton()?.remove();
+}
+async function toggleWotdPlay(url) {
+  const btn = wotdButton();
+  if (wotdRunning) { stopWotd(); return; }
+  if (!btn) return;
+  if (!wotdAudio) { wotdAudio = new Audio(); wotdAudio.preload = "none"; }
+  if (wotdAudio.src !== url) { wotdAudio.src = url; }
+  wotdRunning = true;
+  wotdDone = 0;
+  btn.setAttribute("aria-pressed", "true");
+  btn.setAttribute("aria-label", t("audioPlay"));
+  const once = async () => {
+    if (!wotdRunning) return;
+    try { await wotdAudio.play(); } catch { dropWotdControl(); return; }
+    wotdDone += 1;
+  };
+  wotdAudio.onended = () => {
+    if (!wotdRunning) return;
+    if (wotdDone >= WOTD_PLAYS) { stopWotd(); return; }
+    wotdTimer = setTimeout(() => { wotdTimer = 0; void once(); }, WOTD_GAP);
+  };
+  await once();
+}
+function wotdPlayButton(url) {
+  const btn = make("button", { class: "wotd-play", type: "button", "aria-label": t("wotdPlay"), title: t("wotdPlay"), "aria-pressed": "false", html: WOTD_ICONS });
+  btn.addEventListener("click", (event) => { event.stopPropagation(); void toggleWotdPlay(url); });
+  return btn;
+}
+addEventListener("pagehide", stopWotd);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopWotd(); });
+
 function renderWordOfDay() {
   const el = $("wotd");
   if (!wotdEntry) { el.hidden = true; return; }
@@ -568,15 +621,22 @@ function renderWordOfDay() {
   const localized = meaningFor(record, currentLang);
   const facts = wordFacts(record, currentLang);
   const meta = [facts.kind, facts.origin].filter(Boolean).map((text) => make("span", { class: "wotd-chip", text }));
+  stopWotd();
+  const src = resolveAudio(record);
   el.replaceChildren(
     make("span", { class: "wotd-label", text: t("wotdLabel") }),
     make("span", { class: "wotd-word cop", dir: "ltr", text: clean(record.coptic).trim() }),
     make("span", { class: "wotd-meaning", lang: localized.lang, dir: textDir(localized.lang), text: parts(localized.text)[0] || "" }),
-    ...(meta.length ? [make("span", { class: "wotd-meta" }, ...meta)] : []));
+    ...(meta.length ? [make("span", { class: "wotd-meta" }, ...meta)] : []),
+    ...(src ? [wotdPlayButton(src.url)] : []));
   el.hidden = false;
 }
+$("wotd").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); $("wotd").click(); }
+});
 $("wotd").addEventListener("click", () => {
   if (!wotdEntry) return;
+  stopWotd();
   setLanding(false);
   void showDetail({ id: wotdEntry.id, coptic: wotdEntry.record.coptic, meaning: wotdEntry.record.meaning }, "");
 });
@@ -589,16 +649,21 @@ function applyTheme(mode, save) {
   $("themeLabel").textContent = t(mode === "dark" ? "themeLight" : "themeDark");
   if (save) store.set("khmi-theme", mode);
 }
-const menuButton = $("menuButton"), menuPanel = $("menuPanel");
-function setMenu(open) {
-  menuPanel.hidden = !open;
+const menuButton = $("menuButton"), menuPanel = $("menuPanel"), menuScrim = $("menuScrim"), menuClose = $("menuClose");
+const menuOpen = () => menuPanel.classList.contains("is-open");
+function setMenu(open, back) {
+  menuPanel.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
   menuButton.setAttribute("aria-expanded", String(open));
+  if (open) menuClose?.focus({ preventScroll: true });
+  else if (back) menuButton.focus();
 }
-menuButton.addEventListener("click", () => setMenu(menuPanel.hidden));
-// أي اختيار من القائمة يغلقها؛ والضغط خارجها أو Escape يغلقها كذلك.
-menuPanel.addEventListener("click", (event) => { if (event.target.closest("button, a")) setMenu(false); });
-document.addEventListener("click", (event) => { if (!menuPanel.hidden && !event.target.closest(".header-actions")) setMenu(false); });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !menuPanel.hidden) { setMenu(false); menuButton.focus(); } });
+menuButton.addEventListener("click", () => setMenu(!menuOpen()));
+menuClose.addEventListener("click", () => setMenu(false, true));
+menuScrim.addEventListener("click", () => setMenu(false, true));
+// أي رابط أو نافذة داخل الدرج تغلقه؛ تبديل اللغة والوضع يبقيه مفتوحًا
+menuPanel.addEventListener("click", (event) => { if (event.target.closest("a[href],#notificationsButton,#appDownloadBtn")) setMenu(false); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menuOpen()) setMenu(false, true); });
 themeButton.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
 function refreshChrome() {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
@@ -737,42 +802,168 @@ function parseCSV(text) {
   return rows;
 }
 let notifications = [], newNotificationCount = 0, notificationsReady = false;
-async function loadNotifications() {
-  const list = $("notificationsList");
+const NOTIF_SEEN_KEY = "khmi-notif-seen";
+function notifSeen() { try { const value = store.get(NOTIF_SEEN_KEY, []); return new Set(Array.isArray(value) ? value : []); } catch { return new Set(); } }
+function notifSaveSeen(set) { store.set(NOTIF_SEEN_KEY, Array.from(set).slice(-400)); }
+function notifKey(item) { return `${item.date}|${item.title}|${item.body}`.slice(0, 200); }
+const NOTIF_ICONS = {
+  update: '<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4.5V10h-5.5"/>',
+  download: '<path d="M12 4v9.5"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19.5h14"/>',
+  star: '<path d="M12 3.8l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+  gift: '<path d="M20 12.5V20H4v-7.5"/><path d="M2.5 8.5h19v4h-19z"/><path d="M12 8.5V20"/><path d="M12 8.5C12 8.5 9.6 4.5 7.2 6.4S9.2 8.5 12 8.5"/><path d="M12 8.5c0 0 2.4-4 4.8-2.1S14.8 8.5 12 8.5"/>',
+  book: '<path d="M4 6.2A2.7 2.7 0 0 1 6.7 3.5H19.5v17H6.7A2.7 2.7 0 0 1 4 17.8z"/><path d="M8 3.5v17"/>',
+  video: '<rect x="3.5" y="6" width="11.5" height="12" rx="2.5"/><path d="m15 10.6 5.5-3.2v9.2L15 13.4z"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8v.6"/>',
+  warning: '<path d="M12 4.2 21 19.5H3z"/><path d="M12 9.8v4.4"/><path d="M12 17.1v.4"/>',
+  fire: '<path d="M12 3.5s5.2 3.6 5.2 8.6a5.2 5.2 0 0 1-10.4 0c0-2 1.1-3.6 2.2-4.7.2 1.6 1 2.4 1.9 2.4 1.3 0 1.8-1.4 1.1-6.3z"/>',
+  learn: '<path d="M3 9.2 12 5l9 4.2-9 4.2z"/><path d="M7 11.6V16c0 1.5 2.2 2.6 5 2.6s5-1.1 5-2.6v-4.4"/>',
+  app: '<rect x="6.5" y="3.5" width="11" height="17" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  bell: '<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+};
+const NOTIF_KIND_ALIASES = { new: "star", update: "update", download: "download", release: "download", star: "star", gift: "gift", book: "book", video: "video", info: "info", news: "info", warning: "warning", fire: "fire", learn: "learn", app: "app", word: "book" };
+function notifKind(kind) { const key = String(kind || "").trim().toLowerCase(); return NOTIF_KIND_ALIASES[key] || (NOTIF_ICONS[key] ? key : "bell"); }
+function notifIcon(kind) {
+  const name = notifKind(kind);
+  const node = make("span", { class: "notif-icon", "data-kind": name, "aria-hidden": "true" });
+  node.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${NOTIF_ICONS[name]}</svg>`;
+  return node;
+}
+function notifDate(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return t("relNow");
+  const parts = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  const date = parts ? new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]), Number(parts[4] || 0), Number(parts[5] || 0)) : new Date(raw);
+  if (Number.isNaN(date.getTime())) return raw;
+  const locale = t("dateLocale") || "ar-EG";
+  const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60000));
+  if (minutes < 1) return t("relNow");
   try {
-    const url = `${NOTIFICATIONS_URL}&t=${Date.now()}`;
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const rows = parseCSV(await response.text());
-    // Do not retain or render any other column: the query itself is constrained to B2:B.
-    notifications = rows.map((row) => row[0]?.trim()).filter(Boolean).slice(-10).reverse();
+    const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+    if (Math.abs(minutes) < 60) return relative.format(-minutes, "minute");
+    const hours = Math.round(minutes / 60);
+    if (Math.abs(hours) < 24) return relative.format(-hours, "hour");
+    const days = Math.round(hours / 24);
+    if (Math.abs(days) < 7) return relative.format(-days, "day");
+  } catch { /* متصفح قديم */ }
+  try { return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(date); } catch { return raw; }
+}
+const NOTIF_HEADER = /^(التاريخ|العنوان|النص|الرسالة|الرابط|الأيقونة|date|time|title|body|message|text|link|url|icon|send)$/iu;
+function notifLooksLikeDate(value) { return /^\d{4}-\d{1,2}-\d{1,2}/u.test(value) || /^\d{1,2}\/\d{1,2}\/\d{2,4}/u.test(value); }
+function parseNotificationRows(rows) {
+  const items = [];
+  let headerMap = null;
+  for (const raw of rows) {
+    if (!raw) continue;
+    const cells = raw.map((cell) => String(cell == null ? "" : cell).trim());
+    if (!cells.some(Boolean)) continue;
+    if (cells[0] === "اسم الملف") return { missing: true, items: [] };
+    if (cells.some((cell) => NOTIF_HEADER.test(cell))) {
+      headerMap = {};
+      cells.forEach((cell, index) => {
+        const key = cell.toLowerCase();
+        if (/^(التاريخ|date|time)$/u.test(key)) headerMap.date = index;
+        else if (/^(العنوان|title)$/u.test(key)) headerMap.title = index;
+        else if (/^(النص|الرسالة|body|message|text)$/u.test(key)) headerMap.body = index;
+        else if (/^(الرابط|link|url)$/u.test(key)) headerMap.link = index;
+        else if (/^(الأيقونة|icon)$/u.test(key)) headerMap.icon = index;
+      });
+      continue;
+    }
+    let item;
+    if (headerMap) {
+      item = {
+        date: headerMap.date != null ? cells[headerMap.date] || "" : "",
+        title: headerMap.title != null ? cells[headerMap.title] || "" : "",
+        body: headerMap.body != null ? cells[headerMap.body] || "" : "",
+        link: headerMap.link != null ? cells[headerMap.link] || "" : "",
+        icon: headerMap.icon != null ? cells[headerMap.icon] || "" : "",
+      };
+    } else if (notifLooksLikeDate(cells[0]) || !cells[1]) {
+      item = { date: notifLooksLikeDate(cells[0]) ? cells[0] : "", title: cells[1] || cells[0], body: cells[2] || "", link: cells[3] || "", icon: cells[4] || "" };
+    } else {
+      item = { date: "", title: cells[0], body: cells[1] || "", link: cells[2] || "", icon: cells[3] || "" };
+    }
+    if (!item.title && !item.body) continue;
+    if (!item.title) item.title = item.body;
+    items.push(item);
+  }
+  return { missing: false, items };
+}
+async function fetchNotificationRows(url) {
+  const response = await fetch(`${url}&t=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return parseCSV(await response.text());
+}
+async function loadNotifications() {
+  try {
+    let items = [];
+    for (const source of NOTIFICATION_SOURCES) {
+      try {
+        const { missing, items: parsed } = parseNotificationRows(await fetchNotificationRows(source.url));
+        if (!missing && parsed.length) { items = parsed; break; }
+      } catch { /* التاب مش موجود أو الشبكة وقعت — من غير ضوضاء */ }
+    }
+    notifications = items.slice(-12).reverse();
+    const seen = notifSeen();
+    newNotificationCount = notifications.filter((item) => !seen.has(notifKey(item))).length;
     const previousTotal = Number(store.get("khmi-notification-total", 0)) || 0;
-    newNotificationCount = Math.max(0, notifications.length - Number(store.get("khmi-notification-seen", notifications.length)));
-    if (notifications.length > previousTotal && previousTotal > 0) {
-      newNotificationCount = Math.min(notifications.length, notifications.length - previousTotal);
+    if (previousTotal > 0 && notifications.length > previousTotal && newNotificationCount) {
       const bar = $("notificationBar"); bar.hidden = false; setTimeout(() => { bar.hidden = true; }, 3000);
     }
     notificationsReady = true;
     store.set("khmi-notification-total", notifications.length);
-    if (!$('notificationsWindow').hidden) { store.set("khmi-notification-seen", notifications.length); newNotificationCount = 0; }
     renderNotifications();
-  } catch (error) {
-    console.warn("تعذر تحميل الإشعارات", error);
+  } catch {
     if (!notifications.length) $("notificationsList").replaceChildren(make("p", { class: "notification-empty", text: t("notificationsError") }));
   }
 }
+function notificationNode(item, isNew) {
+  const node = make(item.link ? "a" : "article", { class: "notification-item" + (isNew ? " new" : "") + (item.link ? " has-link" : "") });
+  if (item.link) {
+    node.setAttribute("href", item.link);
+    if (/^https?:/iu.test(item.link)) { node.setAttribute("target", "_blank"); node.setAttribute("rel", "noopener noreferrer"); }
+    node.addEventListener("click", () => toggleNotifications(false));
+  }
+  const main = make("span", { class: "notif-main" },
+    make("span", { class: "notif-title", dir: "auto", text: item.title }));
+  if (item.body) main.append(make("span", { class: "notif-body", dir: "auto", text: item.body }));
+  const when = notifDate(item.date);
+  if (when) main.append(make("time", { class: "notif-date", text: when }));
+  node.append(notifIcon(item.icon), main);
+  if (isNew) node.append(make("span", { class: "notif-dot", title: "جديد" }));
+  return node;
+}
 function renderNotifications() {
   const list = $("notificationsList");
-  if (!notifications.length) { list.replaceChildren(make("p", { class: "notification-empty", text: t("notificationsEmpty") })); }
-  else list.replaceChildren(...notifications.map((text, index) => make("div", { class: `notification-item${index < newNotificationCount ? " new" : ""}`, text })));
-  const badge = $("notificationBadge"); badge.hidden = newNotificationCount <= 0; badge.textContent = newNotificationCount > 9 ? "9+" : String(newNotificationCount);
-  $("menuBadge").hidden = newNotificationCount <= 0;
+  const seen = notifSeen();
+  if (!notifications.length) list.replaceChildren(make("p", { class: "notification-empty", text: t("notificationsEmpty") }));
+  else list.replaceChildren(...notifications.map((item) => notificationNode(item, !seen.has(notifKey(item)))));
+  const unread = notifications.filter((item) => !seen.has(notifKey(item))).length;
+  const panelOpen = !$("notificationsWindow").hidden;
+  const badge = $("notificationBadge");
+  badge.hidden = unread <= 0 || panelOpen;
+  badge.textContent = unread > 9 ? "9+" : String(unread);
+  $("menuBadge").hidden = unread <= 0 || panelOpen;
+  $("notificationsTitle").textContent = t("notificationsTitle");
 }
 function toggleNotifications(open) {
-  const windowEl = $("notificationsWindow"); const show = open ?? windowEl.hidden;
-  windowEl.hidden = !show; $("notificationsButton").setAttribute("aria-expanded", String(show));
-  if (show) { void loadNotifications(); store.set("khmi-notification-seen", notifications.length); newNotificationCount = 0; renderNotifications(); }
+  const windowEl = $("notificationsWindow");
+  const show = open ?? windowEl.hidden;
+  windowEl.hidden = !show;
+  $("notificationsButton").setAttribute("aria-expanded", String(show));
+  if (show) {
+    void loadNotifications();
+    renderNotifications();
+    $("notificationBadge").hidden = true;
+    $("menuBadge").hidden = true;
+  } else {
+    const seen = notifSeen();
+    notifications.forEach((item) => seen.add(notifKey(item)));
+    notifSaveSeen(seen);
+    renderNotifications();
+  }
 }
+window.__khmiReloadNotifications = loadNotifications;
 $("notificationsButton").addEventListener("click", () => toggleNotifications());
 $("closeNotifications").addEventListener("click", () => toggleNotifications(false));
 
@@ -809,23 +1000,6 @@ $("appDownloadBtn").addEventListener("click", openQrModal);
 $("closeQrModal").addEventListener("click", () => { $("qrModal").hidden = true; });
 $("qrModal").addEventListener("click", (e) => { if (e.target === $("qrModal")) $("qrModal").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("qrModal").hidden = true; });
-$("donateButton").addEventListener("click", () => { $("donateModal").hidden = false; });
-$("closeDonateModal").addEventListener("click", () => { $("donateModal").hidden = true; });
-$("donateModal").addEventListener("click", (e) => { if (e.target === $("donateModal")) $("donateModal").hidden = true; });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("donateModal").hidden = true; });
-$("copyDonateDetails").addEventListener("click", async () => {
-  const btn = $("copyDonateDetails");
-  const text = [
-    "Donate to the Coptic Dictionary — Abram Merzik fangary Khalil",
-    "USD — Bank: Lead, Account: 213669706217, Routing (ACH/Wire): 101019644, Type: Checking, Bank address: 1801 Main St., Kansas City, MO 64108",
-    "GBP — Bank: Clear Junction Limited, Account: 69450916, Sort code: 04-13-07, Bank address: 4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN",
-    "EUR — Bank: Clear Junction Limited, IBAN: GB55CLJU04130769450916, SWIFT/BIC: CLJUGB21XXX, Bank address: 4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN",
-    "InstaPay (Egypt): https://ipn.eg/S/ebramtelda/instapay/4NHiYo",
-  ].join("\n");
-  try { await navigator.clipboard.writeText(text); btn.textContent = "✓ تم النسخ"; }
-  catch (e) { btn.textContent = "تعذّر النسخ — انسخ يدويًا"; }
-  setTimeout(() => { btn.textContent = "📋 نسخ بيانات التحويل"; }, 2000);
-});
 (async () => {
   updateDate(); setInterval(updateDate, 60_000);
   refreshChrome();

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحميل قاموس Ⲭⲏⲙⲓ — كل المنصات</title>
+<meta name="description" content="كل نسخ قاموس Ⲭⲏⲙⲓ القبطي في صفحة واحدة: أندرويد، آيفون، ويندوز، ماك، لينكس، وبوتات تيليجرام وواتساب وماسنجر.">
+<link rel="canonical" href="https://copticdictionry.neocities.org/downloads.html">
+<meta property="og:url" content="https://copticdictionry.neocities.org/downloads.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="theme-color" content="#f2ede6">
+<link rel="stylesheet" href="../css/app.css?b=__B__">
+<style>
+@font-face{font-family:'CopticPage';src:url('fonts/noto-sans-coptic-coptic-400-normal.woff2') format('woff2');font-display:swap;unicode-range:U+2C80-2CFF,U+03E2-03EF}
+/* palette: the app's own light theme (constants/colors.ts) — cream ground, white cards, maroon as the action colour, gold as the accent */
+:root{
+  --bg:#f2ede6; --card:#ffffff; --card-2:#faf7f3;
+  --ink:#1a1a1a; --muted:#5a5a5a; --faint:#8a8073;
+  --gold:#c8a951; --gold-light:#e8c878; --gold-deep:#8a6b1e;
+  --red:#8b0000; --red-dark:#6b0000;
+  --line:rgba(139,0,0,.10); --line-strong:rgba(139,0,0,.20);
+  --shadow:0 10px 22px -18px rgba(74,26,16,.35),0 1px 2px rgba(74,26,16,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+html{background:var(--bg);color-scheme:light}
+body{background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Arabic','Noto Sans Arabic','Segoe UI',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+.cop{font-family:'Naqlun Coptic','CopticPage','IBM Plex Arabic',serif;font-weight:400}
+.aura{position:fixed;inset:-24% -18% auto -18%;height:62%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(48% 64% at 78% 24%, rgba(200,169,81,.22), rgba(200,169,81,0) 72%),
+    radial-gradient(46% 62% at 16% 62%, rgba(139,0,0,.045), rgba(139,0,0,0) 74%);
+  filter:blur(10px);will-change:transform;
+  animation:aura 26s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes aura{from{transform:translate3d(-2%,-2%,0) scale(1)}to{transform:translate3d(3%,4%,0) scale(1.1)}}
+.kh{position:relative;z-index:1;height:100svh;height:min(100dvh,660px);display:flex;flex-direction:column;gap:6px;
+  padding:8px 8px calc(26px + env(safe-area-inset-bottom,0px));
+  width:min(100%,540px);margin:0 auto}
+.hd{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:2px 2px 0;animation:hdIn .6s cubic-bezier(.16,.84,.3,1) both}
+@keyframes hdIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.hd .logo{width:42px;height:42px;flex:0 0 auto;border-radius:50%;display:block;
+  box-shadow:0 3px 9px -5px rgba(74,26,16,.5)}
+.hd .t{min-width:0}
+.hd h1{margin:0;display:flex;align-items:baseline;justify-content:flex-end;gap:5px;font-size:17px;line-height:1.1;
+  font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--red)}
+.hd h1 .lat{font-size:.92em;letter-spacing:-.01em}
+.hd h1 .cop{font-size:1.26em;color:var(--gold-deep);letter-spacing:0}
+.hd p{margin:2px 0 0;font-size:10px;line-height:1.2;color:var(--muted);font-weight:600}
+.grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);gap:7px}
+.tile:nth-last-child(2){grid-column:2 / 4}
+.tile:last-child{grid-column:4 / 6}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:7px 6px 6px;border-radius:13px;min-height:0;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  will-change:clip-path,opacity,transform;
+  animation:bloom .5s cubic-bezier(.2,.86,.26,1) both;
+  animation-delay:calc(var(--d) * 1ms);
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),border-color .2s ease,box-shadow .2s ease}
+@keyframes bloom{
+  from{clip-path:inset(44% 44% 44% 44% round 13px);opacity:0;transform:scale(.96)}
+  to{clip-path:inset(0 0 0 0 round 13px);opacity:1;transform:none}}
+.mark{width:23px;height:23px;flex:0 0 auto;display:grid;place-items:center;color:var(--gold-deep);
+  animation:pop .5s cubic-bezier(.22,1.14,.32,1) both;animation-delay:calc(var(--d) * 1ms + 140ms)}
+@keyframes pop{0%{transform:scale(.5) rotate(-12deg);opacity:0}
+  70%{transform:scale(1.06) rotate(2deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}}
+.mark svg{width:23px;height:23px;display:block;fill:currentColor}
+.nm{font-size:16px;font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.sub{font-size:10.5px;line-height:1.1;color:var(--muted);font-weight:700;margin-top:-1px;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:29px;
+  border-radius:9px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.01em;
+  transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn .ar{display:inline-flex}
+.btn .ar svg{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn.dl{color:#fff;background:var(--red);box-shadow:0 6px 14px -10px rgba(107,0,0,.85)}
+.btn.open{background:var(--card-2);color:var(--red);border:1px solid var(--line-strong)}
+.btn:active{transform:scale(.965)}
+.note{display:block;font-size:10px;line-height:1.15;font-weight:800;color:var(--gold-deep);white-space:nowrap;
+  text-decoration:none;border-bottom:1px solid rgba(138,107,30,.45)}
+.note.ghost{visibility:hidden}
+@media (hover:hover){
+  .tile:hover{transform:translateY(-2px);border-color:rgba(139,0,0,.24);
+    box-shadow:0 14px 26px -20px rgba(74,26,16,.45)}
+  .btn.dl:hover{background:var(--red-dark)}
+  .btn.open:hover{background:rgba(139,0,0,.05);border-color:rgba(139,0,0,.3)}
+  .note:hover{color:var(--red);border-bottom-color:var(--red)}
+}
+@media (min-width:701px){
+  body{overflow:auto}
+  .kh{width:min(100%,470px);gap:12px;padding:18px;justify-content:center;height:auto;min-height:100%}
+  .hd h1{font-size:24px}
+  .hd p{font-size:12px;margin-top:3px}
+  .grid{flex:0 0 auto;grid-auto-rows:150px;gap:10px}
+  .tile{border-radius:17px;padding:14px 12px 12px;gap:6px}
+  .mark,.mark svg{width:27px;height:27px}
+  .nm{font-size:17px}
+  .sub{font-size:11px}
+  .btn{min-height:34px;font-size:14px;border-radius:11px}
+  .note{font-size:11px}
+}
+.scrim{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:8px;
+  background:rgba(52,26,16,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.scrim.on{display:grid;animation:fade .14s ease both}
+.scrim.bye{animation:fadeOut .26s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.sheet{position:relative;width:min(100%,330px);display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px 15px 15px;border-radius:17px;background:#fff;border:1px solid var(--line-strong);
+  box-shadow:0 24px 44px -26px rgba(74,26,16,.45),0 1px 2px rgba(74,26,16,.08);
+  animation:sheetIn .2s cubic-bezier(.2,.9,.26,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(7px) scale(.975)}to{opacity:1;transform:none}}
+.sheet .mk{width:38px;height:38px;display:grid;place-items:center;color:var(--gold-deep)}
+.sheet .mk svg{width:38px;height:38px;display:block;fill:currentColor}
+.sheet h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.sheet .kinds{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sheet .kinds span{font-size:11px;font-weight:700;color:var(--red);background:rgba(139,0,0,.05);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.sheet .prog{display:flex;align-items:center;gap:9px;width:100%;margin-top:7px}
+.sheet .bar{position:relative;flex:1;height:7px;border-radius:99px;overflow:hidden;background:#ece5db;
+  box-shadow:inset 0 1px 2px rgba(74,26,16,.14),0 0 0 1px rgba(139,0,0,.08)}
+.sheet .bar i{position:absolute;top:0;bottom:0;right:0;left:auto;width:0;border-radius:99px;
+  background:linear-gradient(270deg,#6b0000,#8b0000 20%,#c41e3a 55%,var(--gold) 88%,var(--gold-light));
+  box-shadow:0 0 10px rgba(200,169,81,.45),0 0 3px rgba(232,200,120,.7)}
+.sheet .bar i::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;border-radius:99px 99px 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+.sheet .bar i b{position:absolute;top:-3px;bottom:-3px;left:-1px;width:10px;border-radius:99px;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,248,232,.98),rgba(232,200,120,.5) 55%,rgba(232,200,120,0) 100%);
+  filter:blur(.4px);animation:lead .45s ease-in-out infinite alternate}
+@keyframes lead{from{opacity:.55;transform:scaleX(.75)}to{opacity:1;transform:scaleX(1)}}
+.sheet .pct{flex:0 0 auto;min-width:36px;text-align:left;font-size:12px;font-weight:800;
+  color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.hd .lang{margin-inline-start:auto;display:flex;align-items:center;gap:2px;background:var(--card);
+  border:1px solid var(--line,var(--hair));border-radius:999px;padding:2px;flex:0 0 auto;box-shadow:var(--shadow)}
+.hd .lang button{appearance:none;border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;
+  letter-spacing:.03em;color:var(--muted);padding:5px 7px;border-radius:999px;line-height:1;cursor:pointer;
+  transition:background .15s ease,color .15s ease,transform .12s ease}
+.hd .lang button.on{background:var(--red);color:#fff}
+.hd .lang button:active{transform:scale(.94)}
+.hd .lang button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:1px}
+html[dir="ltr"] .hd h1{justify-content:flex-start}
+
+
+html[dir="ltr"] .bar i{left:0;right:auto;
+  background:linear-gradient(90deg,#6b0000,var(--red) 20%,#c41e3a 55%,var(--accent,var(--gold)) 88%,#e8c878)}
+html[dir="ltr"] .bar i b{left:auto;right:-1px}
+html[dir="ltr"] .btn .ar svg{transform:scaleX(-1)}
+
+html[lang="de"] .nm{font-size:15px}
+@media (prefers-reduced-motion:reduce){
+  .tile,.hd,.mark{animation:none!important}
+  .aura{animation:none!important}
+  .sheet .bar i b{animation:none!important}
+  *{transition:none!important}
+}
+  /* new top bar (same strip as the homepage), restored body below */
+  .hd.v3bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:9px;margin:0 -8px;padding:0 12px;
+    height:54px;flex:0 0 auto;background:#241d14;border-bottom:1px solid rgba(0,0,0,.35);
+    box-shadow:0 10px 22px -18px rgba(0,0,0,.9);animation:none}
+  .hd.v3bar .logo{width:34px;height:34px;border-radius:50%;box-shadow:none}
+  .hd.v3bar h1{font-size:15px;font-weight:700;line-height:1;color:#f7f0e2;letter-spacing:.01em;white-space:nowrap}
+  .hd.v3bar h1 .cop{color:#f7f0e2;font-family:'Naqlun Coptic','CopticPage',serif;font-weight:400}
+  .hd.v3bar p{color:rgba(247,240,226,.66);font-size:10px;line-height:1.2;margin-top:2px}
+  .hd.v3bar .lang{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:none}
+  .hd.v3bar .lang button{color:rgba(255,255,255,.92)}
+  .hd.v3bar .lang button.on{background:#fff;color:#8f1d12}
+  @media(min-width:701px){.hd.v3bar{margin:0 -18px;padding:0 18px}}
+</style>
+<style>
+/* بطاقة الإشعارات على الصفحات المستقلة — أنماطها كاملة هنا حتى لا تعتمد على app.css */
+#pushCard.push-card{display:grid;gap:8px;margin:10px 0 6px;padding:14px 16px;border:1px solid rgba(139,0,0,.12);border-radius:16px;background:#ffffff;box-shadow:0 12px 26px -20px rgba(74,26,16,.35),0 1px 2px rgba(74,26,16,.05)}
+#pushCard.push-card[hidden]{display:none}
+#pushCard .push-head{display:flex;align-items:center;gap:8px;color:#8b0000;font-size:14px}
+#pushCard .push-bell{display:grid;place-items:center;flex:0 0 auto;width:26px;height:26px;border:1px solid rgba(139,0,0,.12);border-radius:9px;background:#ffffff;color:#8b0000}
+#pushCard .push-bell svg{display:block;width:15px;height:15px;min-width:15px;min-height:15px;max-width:15px;max-height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pushCard .push-note{margin:0;color:#5a5a5a;font-size:12.5px;line-height:1.75}
+#pushCard .push-status{display:flex;align-items:center;gap:6px;color:#1f6f4a;font-size:13px;font-weight:700}
+#pushCard .push-btn,.push-prompt .push-btn{min-height:42px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:#8b0000;color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+#pushCard .push-btn{width:100%}
+.push-prompt{position:fixed;z-index:200;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:460px;margin:0 auto;padding:14px 16px;border:1px solid rgba(139,0,0,.22);border-radius:18px;background:#ffffff;box-shadow:0 12px 26px -20px rgba(74,26,16,.35),0 1px 2px rgba(74,26,16,.05);opacity:0;transform:translateY(140%);transition:transform .24s ease,opacity .24s ease}
+.push-prompt.show{opacity:1;transform:none}
+.push-prompt-text{display:grid;flex:1 1 190px;gap:2px}
+.push-prompt-text strong{color:#8b0000;font-size:14px}
+.push-prompt-text span{color:#5a5a5a;font-size:12px;line-height:1.6}
+.push-prompt-actions{display:flex;flex:0 0 auto;gap:8px}
+.push-prompt .push-btn.ghost{background:transparent;border-color:rgba(139,0,0,.22);color:#5a5a5a}
+.push-toast{position:fixed;z-index:300;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));padding:10px 18px;border-radius:999px;background:#8b0000;color:#ffffff;font-size:13px;box-shadow:0 12px 26px -20px rgba(74,26,16,.35);opacity:0;transform:translate(-50%,18px);transition:opacity .2s ease,transform .2s ease}
+.push-toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<div class="kh">
+    <header class="hd v3bar">
+    <img class="logo" src="../assets/site-logo-192.png" width="34" height="34" alt="شعار قاموس Ⲭⲏⲙⲓ" decoding="async">
+    <div class="t">
+      <h1 dir="ltr"><span class="lat">Coptic</span> <span class="cop">ⲭⲏⲙⲓ</span></h1>
+      <p data-t="tagline">القاموس القبطي — كل المنصات</p>
+    </div>
+<div class="lang" role="group" aria-label="اللغة" data-taria="اللغة"><button type="button" data-lang="ar" aria-pressed="true" aria-label="العربية">AR</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button><button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button></div>
+  </header>
+  <div class="grid">
+    <div class="tile" style="--i:0;--d:190" data-key="n.android">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 17.5a7.8 7.8 0 0 1 15.6 0z"/><path d="M7.4 9.1 5.9 6.2M16.6 9.1l1.5-2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="13.6" r="1.05" fill="#fff"/><circle cx="14.6" cy="13.6" r="1.05" fill="#fff"/></svg></span>
+      <b class="nm" data-t="n.android">أندرويد</b>
+      
+      <a class="btn dl" href="https://copticdictionry.neocities.org/download-android" data-dl="android" rel="noopener" data-ta="dl|n.android"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:1;--d:95" data-key="n.iphone">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z"/><path d="M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z"/></svg></span>
+      <b class="nm" data-t="n.iphone">آيفون</b>
+      
+      <a class="btn open" href="https://copticdictionry.neocities.org/iphone" rel="noopener" data-ta="open|n.iphone"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <a class="note" href="https://is.gd/khmi_iphone_vid" rel="noopener" data-t="video">فيديو شرح جعله تطبيق</a>
+    </div>
+    <div class="tile" style="--i:2;--d:190" data-key="n.windows">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 5.6 11 4.5v6.9H3.2zM12 4.4l8.8-1.2v8.2H12zM3.2 12.6H11v6.9l-7.8-1.1zM12 12.6h8.8v8.2L12 19.6z"/></svg></span>
+      <b class="nm" data-t="n.windows">ويندوز</b>
+      
+      <a class="btn dl" href="https://copticdictionry.neocities.org/download-windows" data-dl="windows" rel="noopener" data-ta="dl|n.windows"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:3;--d:95" data-key="n.macm1">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z"/><path d="M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z"/></svg></span>
+      <b class="nm" data-t="n.macm1">ماك M1</b>
+      
+      <a class="btn dl" href="https://copticdictionry.neocities.org/download-mac-m1" data-dl="mac-m1" rel="noopener" data-ta="dl|n.macm1"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="note" href="https://abr429701-oss.github.io/coptic-dictionary-web/mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
+    </div>
+    <div class="tile" style="--i:4;--d:0" data-key="n.macintel">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z"/><path d="M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z"/></svg></span>
+      <b class="nm" data-t="n.macintel">ماك Intel</b>
+      
+      <a class="btn dl" href="https://copticdictionry.neocities.org/download-mac-intel" data-dl="mac-intel" rel="noopener" data-ta="dl|n.macintel"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <a class="note" href="https://abr429701-oss.github.io/coptic-dictionary-web/mac.html" rel="noopener" data-t="guide">طريقة التركيب</a>
+    </div>
+    <div class="tile" style="--i:5;--d:95" data-key="n.linux">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.3c-1.95 0-3.15 1.45-3.15 3.4 0 1.05.3 1.75.3 2.4 0 1.2-1.95 2.65-2.65 4.4-.8 1.85.05 3.4 1.35 3.7.5.1 1.05.05 1.5-.05.4 1 1.4 1.65 2.65 1.65s2.25-.65 2.65-1.65c.45.1 1 .15 1.5.05 1.3-.3 2.15-1.85 1.35-3.7-.7-1.75-2.65-3.2-2.65-4.4 0-.65.3-1.35.3-2.4 0-1.95-1.2-3.4-3.15-3.4z"/><circle cx="10.55" cy="5.5" r=".95" fill="#fff"/><circle cx="13.45" cy="5.5" r=".95" fill="#fff"/><path d="M11.05 7.05h1.9L12 8.5z" fill="#e6b13a"/><ellipse cx="10.15" cy="18.75" rx="1.35" ry=".75" fill="#e6b13a"/><ellipse cx="13.85" cy="18.75" rx="1.35" ry=".75" fill="#e6b13a"/></svg></span>
+      <b class="nm" data-t="n.linux">لينكس</b>
+      
+      <a class="btn dl" href="https://copticdictionry.neocities.org/download-linux" data-dl="linux" rel="noopener" data-ta="dl|n.linux"><span class="lb" data-t="dl">تحميل</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:6;--d:190" data-key="n.tg">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.6 4.4 2.9 11.5c-1 .4-1 1.7.1 2l4.5 1.3 1.7 5c.2.7 1.1.9 1.6.3l2.4-2.5 4.6 3.4c.7.5 1.6.1 1.8-.7l3-14.5c.2-.9-.7-1.6-1.6-1.4z"/></svg></span>
+      <b class="nm" data-t="n.tg">بوت تيليجرام</b>
+      <span class="sub" data-t="sub.dictionary">القاموس</span>
+      <a class="btn open" href="https://t.me/Coptic_Dictionary_bot" rel="noopener" data-ta="open|n.tg"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:7;--d:95" data-key="n.ms">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.6 4.4 2.9 11.5c-1 .4-1 1.7.1 2l4.5 1.3 1.7 5c.2.7 1.1.9 1.6.3l2.4-2.5 4.6 3.4c.7.5 1.6.1 1.8-.7l3-14.5c.2-.9-.7-1.6-1.6-1.4z"/></svg></span>
+      <b class="nm" data-t="n.ms">بوت ماسنجر</b>
+      
+      <a class="btn open" href="https://m.me/Copticdictionary" rel="noopener" data-ta="open|n.ms"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:8;--d:190" data-key="n.wa">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.4a9.5 9.5 0 0 0-8.1 14.4L2.4 21.6l4.9-1.4A9.5 9.5 0 1 0 12 2.4zm5 13.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.2-2.6 9.3 9.3 0 0 1-2-3c-.2-.6-.2-1.2 0-1.7.2-.4.9-1.1 1.2-1.1h.6c.2 0 .4 0 .6.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c-.2.2-.3.3-.1.6.4.7 1.6 1.9 2.4 2.2.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.4.5 0 .2 0 .6-.1.8z"/></svg></span>
+      <b class="nm" data-t="n.wa">بوت واتساب</b>
+      
+      <a class="btn open" href="https://wa.me/message/WSYPILDL7WV7C1" rel="noopener" data-ta="open|n.wa"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:9;--d:285" data-key="n.tgold">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2C6.4 2.2 2 6.3 2 11.4c0 2.9 1.4 5.4 3.6 7.1V22l3.3-1.8c1 .3 2 .4 3.1.4 5.6 0 10-4.1 10-9.2S17.6 2.2 12 2.2zm1 12.6-2.5-2.6-4.8 2.6 5.3-5.6 2.6 2.6 4.7-2.6z"/></svg></span>
+      <b class="nm" data-t="n.tgold">بوت تيليجرام</b>
+      <span class="sub" data-t="sub.old">اللغات القديمة</span>
+      <a class="btn open" href="https://t.me/Coptic2_bot" rel="noopener" data-ta="open|n.tgold"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+    <div class="tile" style="--i:10;--d:285" data-key="n.site">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8zm0 1.8c1.3 0 2.6 2.6 2.9 6.1H9.1c.3-3.5 1.6-6.1 2.9-6.1zM4.6 12c0-.7.1-1.4.3-2h2.6c-.1.7-.2 1.3-.2 2s.1 1.3.2 2H4.9c-.2-.6-.3-1.3-.3-2zm1.9 3.8h2.2c.2 1.4.6 2.6 1.1 3.4a7.6 7.6 0 0 1-3.3-3.4zm2.2-7.6H6.5a7.6 7.6 0 0 1 3.3-3.4c-.5.8-.9 2-1.1 3.4zM12 19.6c-1.3 0-2.6-2.6-2.9-6.1h5.8c-.3 3.5-1.6 6.1-2.9 6.1zm3.2-2.4c.5-.8.9-2 1.1-3.4h2.2a7.6 7.6 0 0 1-3.3 3.4zm1.3-5.2c0-.7-.1-1.3-.2-2h2.6c.2.6.3 1.3.3 2s-.1 1.4-.3 2h-2.6c.1-.7.2-1.3.2-2zm-.2-3.8c-.2-1.4-.6-2.6-1.1-3.4a7.6 7.6 0 0 1 3.3 3.4z"/></svg></span>
+      <b class="nm" data-t="n.site">الموقع</b>
+      
+      <a class="btn open" href="https://copticdictionry.neocities.org/" rel="noopener" data-ta="open|n.site"><span class="lb" data-t="open">فتح</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span></a>
+      <span class="note ghost">&nbsp;</span>
+    </div>
+  </div>
+<div id="pushCard" class="push-card" data-standalone="1" hidden></div>
+</div>
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sheet">
+    <span class="mk" id="shMark" aria-hidden="true"></span>
+    <h2 id="shName"></h2>
+    <div class="kinds" id="shKinds"></div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-taria="loading" aria-label="جارٍ التحميل">
+      <div class="bar" aria-hidden="true"><i id="shFill"><b></b></i></div>
+      <span class="pct" id="shPct" dir="ltr">0%</span>
+    </div>
+  </div>
+</div>
+<script>
+var T = {"ar": {"title": "تحميل قاموس Ⲭⲏⲙⲓ — كل المنصات", "desc": "كل نسخ قاموس Ⲭⲏⲙⲓ القبطي في صفحة واحدة: أندرويد، آيفون، ويندوز، ماك، لينكس، وبوتات تيليجرام وواتساب وماسنجر.", "tagline": "القاموس القبطي — كل المنصات", "dl": "تحميل", "open": "فتح", "version": "الإصدار", "loading": "جارٍ التحميل", "guide": "طريقة التركيب", "video": "فيديو شرح جعله تطبيق", "langaria": "اللغة", "sub.dictionary": "القاموس", "sub.old": "اللغات القديمة", "n.android": "أندرويد", "n.iphone": "آيفون", "n.windows": "ويندوز", "n.macm1": "ماك M1", "n.macintel": "ماك Intel", "n.linux": "لينكس", "n.tg": "بوت تيليجرام", "n.ms": "بوت ماسنجر", "n.wa": "بوت واتساب", "n.tgold": "بوت تيليجرام", "n.site": "الموقع"}, "en": {"title": "Download the Ⲭⲏⲙⲓ Dictionary — every platform", "desc": "Every build of the Coptic Ⲭⲏⲙⲓ dictionary on one page: Android, iPhone, Windows, Mac, Linux, and the Telegram, WhatsApp and Messenger bots.", "tagline": "The Coptic Dictionary — every platform", "dl": "Download", "open": "Open", "version": "Version", "loading": "Downloading", "guide": "Install guide", "video": "App setup video", "langaria": "Language", "sub.dictionary": "Dictionary", "sub.old": "Old languages", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram bot", "n.ms": "Messenger bot", "n.wa": "WhatsApp bot", "n.tgold": "Telegram bot", "n.site": "Website"}, "fr": {"title": "Télécharger le dictionnaire Ⲭⲏⲙⲓ — toutes les plateformes", "desc": "Toutes les versions du dictionnaire copte Ⲭⲏⲙⲓ sur une page : Android, iPhone, Windows, Mac, Linux, et les bots Telegram, WhatsApp et Messenger.", "tagline": "Le dictionnaire copte — toutes les plateformes", "dl": "Télécharger", "open": "Ouvrir", "version": "Version", "loading": "Téléchargement", "guide": "Guide d'installation", "video": "Vidéo : en app", "langaria": "Langue", "sub.dictionary": "Dictionnaire", "sub.old": "Langues anciennes", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Bot Telegram", "n.ms": "Bot Messenger", "n.wa": "Bot WhatsApp", "n.tgold": "Bot Telegram", "n.site": "Site web"}, "de": {"title": "Das Ⲭⲏⲙⲓ Wörterbuch herunterladen — alle Plattformen", "desc": "Alle Versionen des koptischen Wörterbuchs Ⲭⲏⲙⲓ auf einer Seite: Android, iPhone, Windows, Mac, Linux und die Bots für Telegram, WhatsApp und Messenger.", "tagline": "Das koptische Wörterbuch — alle Plattformen", "dl": "Download", "open": "Öffnen", "version": "Version", "loading": "Wird geladen", "guide": "Anleitung", "video": "Video: als App", "langaria": "Sprache", "sub.dictionary": "Wörterbuch", "sub.old": "Alte Sprachen", "n.android": "Android", "n.iphone": "iPhone", "n.windows": "Windows", "n.macm1": "Mac M1", "n.macintel": "Mac Intel", "n.linux": "Linux", "n.tg": "Telegram-Bot", "n.ms": "Messenger-Bot", "n.wa": "WhatsApp-Bot", "n.tgold": "Telegram-Bot", "n.site": "Website"}};
+var LANG = 'ar';
+function __t(k){ return (T[LANG] && T[LANG][k]) || (T.ar && T.ar[k]) || ''; }
+function __apply(lang){
+  LANG = lang;
+  var h = document.documentElement;
+  h.setAttribute('lang', lang);
+  h.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  var i, el, v;
+  for(i=0;i<document.querySelectorAll('[data-t]').length;i++){
+    el = document.querySelectorAll('[data-t]')[i];
+    v = __t(el.getAttribute('data-t'));
+    if(v) el.textContent = v;
+  }
+  var tas = document.querySelectorAll('[data-ta]');
+  for(i=0;i<tas.length;i++){
+    el = tas[i];
+    var p = el.getAttribute('data-ta').split('|');
+    el.setAttribute('aria-label', (__t(p[0]) + ' ' + __t(p[1])).replace(/\s+/g,' ').trim());
+  }
+  var tas2 = document.querySelectorAll('[data-taria]');
+  for(i=0;i<tas2.length;i++){ tas2[i].setAttribute('aria-label', __t(tas2[i].getAttribute('data-taria'))); }
+  var bs = document.querySelectorAll('.lang button');
+  for(i=0;i<bs.length;i++){
+    var on = bs[i].getAttribute('data-lang') === lang;
+    bs[i].classList.toggle('on', on);
+    bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var tt = __t('title');
+  if(tt) document.title = tt;
+  var d = document.querySelector('meta[name="description"]');
+  var dd = __t('desc');
+  if(d && dd) d.setAttribute('content', dd);
+  if(window.__onLang) window.__onLang(lang);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('.lang button[data-lang]') : null;
+  if(!b) return;
+  __apply(b.getAttribute('data-lang'));
+}, false);
+__apply('ar');
+</script>
+<script>
+var DL = {"android": {"key": "n.android", "name": "أندرويد", "version": "1.3.1", "kind": "APK", "size": "71.7 MB", "steps": ["استنى التحميل يخلص — هتلاقي شريط التحميل فوق.", "افتح الملف من مجلد التنزيلات.", "اضغط تثبيت."], "note": "أول مرة أندرويد ممكن يسألك تسمح بالتثبيت من المصدر ده: اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، وبعدها ارجع واضغط تثبيت.", "url": "https://is.gd/copticdictionary", "page": "download-android", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M4.2 17.5a7.8 7.8 0 0 1 15.6 0z\"/><path d=\"M7.4 9.1 5.9 6.2M16.6 9.1l1.5-2.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"9.4\" cy=\"13.6\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"14.6\" cy=\"13.6\" r=\"1.05\" fill=\"#fff\"/></svg>"}, "windows": {"key": "n.windows", "name": "ويندوز", "version": "1.0.22", "kind": "ZIP — 64-bit", "size": "18.5 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط.", "فك الضغط وشغّل البرنامج."], "note": "ويندوز ممكن يحذّرك إن التطبيق غير معروف: اضغط «More info» وبعدها «Run anyway».", "url": "https://is.gd/khmi_windows", "page": "download-windows", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.2 5.6 11 4.5v6.9H3.2zM12 4.4l8.8-1.2v8.2H12zM3.2 12.6H11v6.9l-7.8-1.1zM12 12.6h8.8v8.2L12 19.6z\"/></svg>"}, "mac-m1": {"key": "n.macm1", "name": "ماك M1", "version": "1.0.22", "kind": "ZIP — Apple Silicon", "size": "18.6 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط — هتلاقي التطبيق جواه.", "اسحب التطبيق على مجلد Applications."], "note": "أول مرة ماك ممكن يمنع الفتح: كليك يمين على التطبيق واختار Open.", "url": "https://is.gd/khmi_mac_m1", "page": "download-mac-m1", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z\"/><path d=\"M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z\"/></svg>"}, "mac-intel": {"key": "n.macintel", "name": "ماك Intel", "version": "1.0.22", "kind": "ZIP — Intel", "size": "18.8 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط — هتلاقي التطبيق جواه.", "اسحب التطبيق على مجلد Applications."], "note": "أول مرة ماك ممكن يمنع الفتح: كليك يمين على التطبيق واختار Open.", "url": "https://is.gd/khmi_mac_intel", "page": "download-mac-intel", "mark": "<svg viewBox=\"0 0 24 24\"><path d=\"M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.5.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3z\"/><path d=\"M14.6 6.5c.5-.7.9-1.6.8-2.5-.8.1-1.8.6-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1z\"/></svg>"}, "linux": {"key": "n.linux", "name": "لينكس", "version": "1.0.22", "kind": "ZIP — 64-bit", "size": "19.2 MB", "steps": ["استنى التحميل يخلص.", "افتح الملف المضغوط.", "فك الضغط وشغّل الملف اللي جوه."], "note": "لو الملف مش بيفتح: كليك يمين عليه، Properties ثم Permissions، وفعّل «Allow executing file as program».", "url": "https://is.gd/khmi_linux", "page": "download-linux", "mark": "<svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 2.3c-1.95 0-3.15 1.45-3.15 3.4 0 1.05.3 1.75.3 2.4 0 1.2-1.95 2.65-2.65 4.4-.8 1.85.05 3.4 1.35 3.7.5.1 1.05.05 1.5-.05.4 1 1.4 1.65 2.65 1.65s2.25-.65 2.65-1.65c.45.1 1 .15 1.5.05 1.3-.3 2.15-1.85 1.35-3.7-.7-1.75-2.65-3.2-2.65-4.4 0-.65.3-1.35.3-2.4 0-1.95-1.2-3.4-3.15-3.4z\"/><circle cx=\"10.55\" cy=\"5.5\" r=\".95\" fill=\"#fff\"/><circle cx=\"13.45\" cy=\"5.5\" r=\".95\" fill=\"#fff\"/><path d=\"M11.05 7.05h1.9L12 8.5z\" fill=\"#e6b13a\"/><ellipse cx=\"10.15\" cy=\"18.75\" rx=\"1.35\" ry=\".75\" fill=\"#e6b13a\"/><ellipse cx=\"13.85\" cy=\"18.75\" rx=\"1.35\" ry=\".75\" fill=\"#e6b13a\"/></svg>"}};
+(function(){
+  var scrim=document.getElementById('scrim'), shMark=document.getElementById('shMark'),
+      shName=document.getElementById('shName'), shKinds=document.getElementById('shKinds'),
+      shFill=document.getElementById('shFill'), shPct=document.getElementById('shPct'),
+      timer=null, target=null, raf=0, cur=null, HOP=900, closeTimer=null, CLOSE=2100;
+
+  function fill(k){
+    var d=DL[k];
+    shMark.innerHTML=d.mark;
+    cur=k;
+    shName.textContent=__t(d.key);
+    shKinds.innerHTML='<span>'+__t('version')+' '+d.version+'</span><span dir="ltr">'+d.size+'</span><span dir="ltr">'+d.kind+'</span>';
+    target=d.url;
+  }
+
+  /* the open info screen follows a language switch too */
+  window.__onLang=function(){ if(cur && scrim.classList.contains('on')) fill(cur); };
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-dl]') : null;
+    if(!a) return;
+    var k=a.getAttribute('data-dl');
+    if(!DL[k]) return;
+    ev.preventDefault();
+    fill(k);
+    scrim.classList.add('on');            /* the info screen is on screen in this same frame */
+    runBar();
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ if(target && scrim.classList.contains('on')) location.href = target; }, HOP);
+    /* the transfer is under way by now: step the screen aside so the page underneath is usable again */
+    if(closeTimer) clearTimeout(closeTimer);
+    closeTimer=setTimeout(closeScreen, CLOSE);
+  }, false);
+  function closeScreen(){
+    closeTimer=null;
+    if(!scrim.classList.contains('on')) return;
+    scrim.classList.add('bye');
+    setTimeout(function(){
+      scrim.classList.remove('on'); scrim.classList.remove('bye');
+      reset();
+    }, 270);
+  }
+  /* the bar reads as a real transfer: it climbs fast, eases into full, and finishes as the hop leaves */
+  function runBar(){
+    if(raf) cancelAnimationFrame(raf);
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      shFill.style.width='100%'; shPct.textContent='100%'; return;
+    }
+    shFill.style.width='0%'; shPct.textContent='0%';
+    var t0=0, span=HOP*0.93;
+    function step(ts){
+      if(!t0) t0=ts;
+      var t=Math.min(1,(ts-t0)/span), p=1-Math.pow(1-t,2.6);
+      shFill.style.width=(p*100).toFixed(1)+'%';
+      shPct.textContent=Math.round(p*100)+'%';
+      if(t<1) raf=requestAnimationFrame(step);
+    }
+    raf=requestAnimationFrame(step);
+  }
+  /* the sheet must never outlive the page: a back-forward restore has to land on a clean grid */
+  function reset(){
+    if(timer){ clearTimeout(timer); timer=null; }
+    if(closeTimer){ clearTimeout(closeTimer); closeTimer=null; }
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    scrim.classList.remove('on');
+    shFill.style.width='0%'; shPct.textContent='0%';
+    target=null;
+  }
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', reset);
+  /* nothing cancels the hop: the info screen always continues to GitHub */
+})();
+</script>
+<script>window.__KHMI_DL="a[data-dl]";</script>
+<script type="module" src="../js/push.js?b=__B__"></script>
+</body>
+</html>

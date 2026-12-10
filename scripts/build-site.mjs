@@ -104,19 +104,25 @@ writeFileSync(`${OUT}/manifest.json`, JSON.stringify(manifest));
 
 // ---- الملفات الثابتة (مع ختم رقم النسخة داخلها) ----
 const build = createHash("sha1");
-for (const file of ["index.html", "sw.js", "css/app.css", ...readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)]) build.update(readFileSync(file));
+for (const file of ["index.html", "sw.js", "css/app.css", "css/donate.css", "downloads/index.html", "about.html", "learn.html", ...readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)]) build.update(readFileSync(file));
 const B = build.update(hash).digest("hex").slice(0, 10);
 mkdirSync(`${OUT}/js`, { recursive: true });
 mkdirSync(`${OUT}/css`, { recursive: true });
 for (const file of readdirSync("js").filter((f) => f.endsWith(".js"))) writeFileSync(`${OUT}/js/${file}`, readFileSync(`js/${file}`, "utf8").replaceAll("__B__", B));
 cpSync("css/app.css", `${OUT}/css/app.css`);
+cpSync("css/donate.css", `${OUT}/css/donate.css`);
 cpSync("sw.js", `${OUT}/sw.js`);
 cpSync("manifest.webmanifest", `${OUT}/manifest.webmanifest`);
 cpSync("google8ced0966e1c18dd9.html", `${OUT}/google8ced0966e1c18dd9.html`); // Google Search Console verification file
 if (existsSync("mac.html")) cpSync("mac.html", `${OUT}/mac.html`); // Mac Gatekeeper help page
+if (existsSync("about.html")) cpSync("about.html", `${OUT}/about.html`); // About page (Neocities parity)
+if (existsSync("learn.html")) cpSync("learn.html", `${OUT}/learn.html`); // Learn intro page (Neocities parity)
 if (existsSync("install-mac.sh")) cpSync("install-mac.sh", `${OUT}/install-mac.sh`); // Mac one-line installer (curl, no quarantine)
 cpSync("sitemap-test.xml", `${OUT}/sitemap-test.xml`); // temporary fetch diagnostic
 for (const dir of ["fonts", "assets", "audio-human", "audio-appscript"]) if (existsSync(dir)) cpSync(dir, `${OUT}/${dir}`, { recursive: true });
 writeFileSync(`${OUT}/index.html`, readFileSync("index.html", "utf8").replaceAll("__B__", B).replace("null; /*MANIFEST*/", `${JSON.stringify(manifest)};`));
+mkdirSync(`${OUT}/downloads`, { recursive: true });
+writeFileSync(`${OUT}/downloads/index.html`, readFileSync("downloads/index.html", "utf8").replaceAll("__B__", B));
+cpSync("sw.js", `${OUT}/downloads/sw.js`); // push.js on /downloads/ registers sw.js relative to the page
 writeFileSync(`${OUT}/.nojekyll`, "");
 console.log(`build=${B} records=${records.length} tokens=${tokenMap.size} shards=${keys.length} indexBytes=${bytes} detailBlocks=${Object.keys(details).length} v=${hash}`);
