@@ -232,16 +232,13 @@
       </section>
 
       <footer class="site-footer">
-        <div class="donate-entry">
-          <button id="donateButton" class="donate-btn" type="button" aria-haspopup="dialog" aria-controls="donatePanel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>
-            <span class="dl-l" data-l="ar">تبرع · دعم القاموس</span><span class="dl-l" data-l="en">Donate · Support the dictionary</span><span class="dl-l" data-l="fr">Faire un don</span><span class="dl-l" data-l="de">Spenden</span>
-          </button>
-        </div>
         <p class="footer-links" style="margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:14px;color:inherit">
-          <a href="w/index.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">فهرس الكلمات</a>
           <a href="about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">عن القاموس</a>
           <a href="learn.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">تعرّف على اللغة القبطية</a>
+          <button id="donateButton" class="donate-btn" type="button" aria-haspopup="dialog" aria-controls="donatePanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>
+            <span class="donate-btn-text"><span class="dl-l" data-l="ar">تبرع</span><span class="dl-l" data-l="en">Donate</span><span class="dl-l" data-l="fr">Faire un don</span><span class="dl-l" data-l="de">Spenden</span></span>
+          </button>
         </p>
       </footer>
       <noscript>
@@ -282,7 +279,7 @@
       </div>
       <section class="dn-route">
         <div class="dn-route-head">
-          <h3><span class="dl-l" data-l="ar">مصر · إنستاباي</span><span class="dl-l" data-l="en">Egypt · InstaPay</span><span class="dl-l" data-l="fr">Égypte · InstaPay</span><span class="dl-l" data-l="de">Ägypten · InstaPay</span></h3>
+          <h3><span class="dl-l" data-l="ar">إنستاباي · من مصر</span><span class="dl-l" data-l="en">InstaPay · from Egypt</span><span class="dl-l" data-l="fr">InstaPay · depuis l'Égypte</span><span class="dl-l" data-l="de">InstaPay · aus Ägypten</span></h3>
           <span class="dn-route-hint"><span class="dl-l" data-l="ar">تحويل فوري بالجنيه</span><span class="dl-l" data-l="en">Instant transfer in EGP</span><span class="dl-l" data-l="fr">Virement instantané en EGP</span><span class="dl-l" data-l="de">Sofortüberweisung in EGP</span></span>
         </div>
         <a class="dn-pay" href="https://ipn.eg/S/ebramtelda/instapay/4NHiYo" target="_blank" rel="noopener noreferrer">
@@ -290,11 +287,21 @@
           <span class="dl-l" data-l="ar">افتح إنستاباي وأرسل المبلغ</span><span class="dl-l" data-l="en">Open InstaPay and send</span><span class="dl-l" data-l="fr">Ouvrir InstaPay et envoyer</span><span class="dl-l" data-l="de">InstaPay öffnen und senden</span>
         </a>
         <div class="dn-field">
-          <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان إنستاباي</span><span class="dn-l" data-l="en">InstaPay address</span></span><span class="dn-v" dir="ltr">ebramtelda@instapay</span></div>
+          <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">عنوان إنستاباي</span><span class="dn-l" data-l="en">InstaPay address</span></span><span class="dn-v dn-v--code" dir="ltr">ebramtelda@instapay</span></div>
           <button class="dn-copy" type="button" data-copy="ebramtelda@instapay" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
         </div>
       </section>
-      <div class="dn-sep"><span class="dl-l" data-l="ar">خارج مصر · Grey</span><span class="dl-l" data-l="en">Outside Egypt · Grey</span><span class="dl-l" data-l="fr">Hors d'Égypte · Grey</span><span class="dl-l" data-l="de">Außerhalb Ägyptens · Grey</span></div>
+      <section class="dn-route dn-kofi">
+        <div class="dn-kofi-copy">
+          <h3><span class="dl-l" data-l="ar">من خارج مصر · Ko-fi</span><span class="dl-l" data-l="en">From outside Egypt · Ko-fi</span><span class="dl-l" data-l="fr">Depuis l'étranger · Ko-fi</span><span class="dl-l" data-l="de">Von außerhalb Ägyptens · Ko-fi</span></h3>
+          <p class="dn-note-inline"><span class="dl-l" data-l="ar">بطاقة أو PayPal</span><span class="dl-l" data-l="en">Card or PayPal</span><span class="dl-l" data-l="fr">Carte ou PayPal</span><span class="dl-l" data-l="de">Karte oder PayPal</span></p>
+        </div>
+        <a class="dn-pay dn-pay--kofi" href="https://ko-fi.com/coptic_dictionary/tip" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          <span class="dl-l" data-l="ar">تبرع عبر Ko-fi</span><span class="dl-l" data-l="en">Donate with Ko-fi</span><span class="dl-l" data-l="fr">Donner via Ko-fi</span><span class="dl-l" data-l="de">Über Ko-fi spenden</span>
+        </a>
+      </section>
+      <div class="dn-sep"><span class="dl-l" data-l="ar">أو تحويل بنكي · Grey</span><span class="dl-l" data-l="en">Or a bank transfer · Grey</span><span class="dl-l" data-l="fr">Ou un virement bancaire · Grey</span><span class="dl-l" data-l="de">Oder Banküberweisung · Grey</span></div>
       <div class="dn-cards">
         <article class="dn-cc">
           <div class="dn-cc-head"><span class="dn-cur">USD</span><span class="dn-cur-name"><span class="dl-l" data-l="ar">دولار أمريكي</span><span class="dl-l" data-l="en">US dollar</span><span class="dl-l" data-l="fr">Dollar américain</span><span class="dl-l" data-l="de">US-Dollar</span></span></div>
@@ -303,23 +310,23 @@
             <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v" dir="ltr">213669706217</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">213669706217</span></div>
             <button class="dn-copy" type="button" data-copy="213669706217" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">البنك</span><span class="dn-l" data-l="en">Bank</span></span><span class="dn-v" dir="ltr">Lead</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">البنك</span><span class="dn-l" data-l="en">Bank</span></span><span class="dn-v dn-v--code" dir="ltr">Lead</span></div>
             <button class="dn-copy" type="button" data-copy="Lead" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه ACH</span><span class="dn-l" data-l="en">ACH routing</span></span><span class="dn-v" dir="ltr">101019644</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه ACH</span><span class="dn-l" data-l="en">ACH routing</span></span><span class="dn-v dn-v--code" dir="ltr">101019644</span></div>
             <button class="dn-copy" type="button" data-copy="101019644" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه الحوالة</span><span class="dn-l" data-l="en">Wire routing</span></span><span class="dn-v" dir="ltr">101019644</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">توجيه الحوالة</span><span class="dn-l" data-l="en">Wire routing</span></span><span class="dn-v dn-v--code" dir="ltr">101019644</span></div>
             <button class="dn-copy" type="button" data-copy="101019644" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">نوع الحساب</span><span class="dn-l" data-l="en">Account type</span></span><span class="dn-v" dir="ltr">Checking</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">نوع الحساب</span><span class="dn-l" data-l="en">Account type</span></span><span class="dn-v dn-v--code" dir="ltr">Checking</span></div>
             <button class="dn-copy" type="button" data-copy="Checking" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
@@ -334,7 +341,7 @@
             <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v" dir="ltr">69450916</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">69450916</span></div>
             <button class="dn-copy" type="button" data-copy="69450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
@@ -342,7 +349,7 @@
             <button class="dn-copy" type="button" data-copy="Clear Junction Limited" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v" dir="ltr">04-13-07</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v dn-v--code" dir="ltr">04-13-07</span></div>
             <button class="dn-copy" type="button" data-copy="04-13-07" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
@@ -357,7 +364,7 @@
             <button class="dn-copy" type="button" data-copy="Abram Merzik fangary Khalil" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v" dir="ltr">69450916</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رقم الحساب</span><span class="dn-l" data-l="en">Account number</span></span><span class="dn-v dn-v--code" dir="ltr">69450916</span></div>
             <button class="dn-copy" type="button" data-copy="69450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
@@ -365,15 +372,15 @@
             <button class="dn-copy" type="button" data-copy="Clear Junction Limited" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v" dir="ltr">04-13-07</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">رمز الفرز</span><span class="dn-l" data-l="en">Sort code</span></span><span class="dn-v dn-v--code" dir="ltr">04-13-07</span></div>
             <button class="dn-copy" type="button" data-copy="04-13-07" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">SWIFT / BIC</span><span class="dn-l" data-l="en">SWIFT / BIC</span></span><span class="dn-v" dir="ltr">CLJUGB21XXX</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">SWIFT / BIC</span><span class="dn-l" data-l="en">SWIFT / BIC</span></span><span class="dn-v dn-v--code" dir="ltr">CLJUGB21XXX</span></div>
             <button class="dn-copy" type="button" data-copy="CLJUGB21XXX" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
-            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">IBAN</span><span class="dn-l" data-l="en">IBAN</span></span><span class="dn-v" dir="ltr">GB55CLJU04130769450916</span></div>
+            <div class="dn-field-body"><span class="dn-k"><span class="dn-l" data-l="ar">IBAN</span><span class="dn-l" data-l="en">IBAN</span></span><span class="dn-v dn-v--code" dir="ltr">GB55CLJU04130769450916</span></div>
             <button class="dn-copy" type="button" data-copy="GB55CLJU04130769450916" title="نسخ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="dn-copy-label"></span></button>
           </div>
           <div class="dn-field">
@@ -382,7 +389,7 @@
           </div>
         </article>
       </div>
-      <p class="dn-note"><span class="dl-l" data-l="ar">كل البيانات مكتوبة كما وردت من البنك. الحوالة تُرسل باسم الحساب المذكور في الكارت.</span><span class="dl-l" data-l="en">Every detail is listed exactly as the bank provided it. Transfers go to the account named in the card.</span><span class="dl-l" data-l="fr">Les coordonnées sont reprises telles que fournies par la banque ; le virement est adressé au compte indiqué.</span><span class="dl-l" data-l="de">Alle Angaben entsprechen den Bankdaten. Überweisungen gehen an das genannte Konto.</span></p>
+      <p class="dn-note"><span class="dl-l" data-l="ar">الحوالة تُرسل باسم الحساب المكتوب في الكارت.</span><span class="dl-l" data-l="en">Transfers go to the account named in the card.</span><span class="dl-l" data-l="fr">Le virement est adressé au compte indiqué.</span><span class="dl-l" data-l="de">Überweisungen gehen an das benannte Konto.</span></p>
     </div>
   </div>
   <div id="menuScrim" class="menu-scrim" aria-hidden="true"></div>
