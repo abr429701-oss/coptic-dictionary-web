@@ -74,7 +74,6 @@ function setLang(lang) {
   $("notificationsTitle").textContent = t("notificationsTitle");
   $("skipLink").textContent = t("skip");
   $("brandCaption").textContent = t("brandCaption");
-  $("appDownloadBtn").textContent = t("downloadApp");
   $("qrTitle").textContent = t("qrTitle");
   $("qrHint").textContent = t("qrHint");
   $("appDirectLink").textContent = t("directDownload");
@@ -662,7 +661,7 @@ menuButton.addEventListener("click", () => setMenu(!menuOpen()));
 menuClose.addEventListener("click", () => setMenu(false, true));
 menuScrim.addEventListener("click", () => setMenu(false, true));
 // أي رابط أو نافذة داخل الدرج تغلقه؛ تبديل اللغة والوضع يبقيه مفتوحًا
-menuPanel.addEventListener("click", (event) => { if (event.target.closest("a[href],#notificationsButton,#appDownloadBtn")) setMenu(false); });
+menuPanel.addEventListener("click", (event) => { if (event.target.closest("a[href],#notificationsButton")) setMenu(false); });
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menuOpen()) setMenu(false, true); });
 themeButton.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
 function refreshChrome() {
@@ -996,7 +995,6 @@ function openQrModal() {
     const direct = $("appDirectLink"); direct.href = link; direct.hidden = false;
   });
 }
-$("appDownloadBtn").addEventListener("click", openQrModal);
 $("closeQrModal").addEventListener("click", () => { $("qrModal").hidden = true; });
 $("qrModal").addEventListener("click", (e) => { if (e.target === $("qrModal")) $("qrModal").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("qrModal").hidden = true; });
