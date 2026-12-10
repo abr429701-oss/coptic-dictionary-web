@@ -213,3 +213,17 @@
 .share-card-icon{font-size:18px}
 .share-card-btn.is-loading .share-card-icon{animation:spin .8s linear infinite}
 .audio-player-container{grid-template-columns:auto minmax(70px,1fr) auto auto auto!important}
+.donate-modal-content{width:min(100%,430px);max-height:86vh;overflow-y:auto;text-align:start}
+.donate-modal-content .qr-title,.donate-modal-content .qr-hint{text-align:center}
+.donate-options{display:flex;flex-direction:column;gap:16px;width:100%}
+.donate-block{width:100%}
+.donate-block-title{margin:0 0 8px;color:var(--navy);font-size:15px}
+.donate-note{margin:0 0 4px;color:var(--muted);font-size:13px}
+.donate-instapay{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--red-soft));color:#fff;font-size:15px;font-weight:800;text-decoration:none}
+.donate-sub{margin:14px 0 6px;color:var(--navy);font-size:14px}
+.donate-details{margin:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.donate-details>div{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2)}
+.donate-details dt{color:var(--muted);flex:0 0 auto}
+.donate-details dd{margin:0;color:var(--ink);font-weight:700;text-align:end;overflow-wrap:anywhere}
+.donate-copy{width:100%;min-height:46px;margin-top:12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.donate-copy:hover{background:rgba(32,54,95,.07)}
