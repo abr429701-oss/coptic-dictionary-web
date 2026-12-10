@@ -809,6 +809,23 @@ $("appDownloadBtn").addEventListener("click", openQrModal);
 $("closeQrModal").addEventListener("click", () => { $("qrModal").hidden = true; });
 $("qrModal").addEventListener("click", (e) => { if (e.target === $("qrModal")) $("qrModal").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("qrModal").hidden = true; });
+$("donateButton").addEventListener("click", () => { $("donateModal").hidden = false; });
+$("closeDonateModal").addEventListener("click", () => { $("donateModal").hidden = true; });
+$("donateModal").addEventListener("click", (e) => { if (e.target === $("donateModal")) $("donateModal").hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("donateModal").hidden = true; });
+$("copyDonateDetails").addEventListener("click", async () => {
+  const btn = $("copyDonateDetails");
+  const text = [
+    "Donate to the Coptic Dictionary — Abram Merzik fangary Khalil",
+    "USD — Bank: Lead, Account: 213669706217, Routing (ACH/Wire): 101019644, Type: Checking, Bank address: 1801 Main St., Kansas City, MO 64108",
+    "GBP — Bank: Clear Junction Limited, Account: 69450916, Sort code: 04-13-07, Bank address: 4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN",
+    "EUR — Bank: Clear Junction Limited, IBAN: GB55CLJU04130769450916, SWIFT/BIC: CLJUGB21XXX, Bank address: 4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN",
+    "InstaPay (Egypt): https://ipn.eg/S/ebramtelda/instapay/4NHiYo",
+  ].join("\n");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "✓ تم النسخ"; }
+  catch (e) { btn.textContent = "تعذّر النسخ — انسخ يدويًا"; }
+  setTimeout(() => { btn.textContent = "📋 نسخ بيانات التحويل"; }, 2000);
+});
 (async () => {
   updateDate(); setInterval(updateDate, 60_000);
   refreshChrome();
