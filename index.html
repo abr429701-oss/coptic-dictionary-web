@@ -54,6 +54,7 @@
             <a class="menu-item ext" id="learningPortalLink" href="https://coptic-dictionary-bot.abr429701.workers.dev/learn-app/?v=2" target="_blank" rel="noopener noreferrer">🎓 تعلم اللغة القبطية</a>
             <a class="menu-item ext" id="learnLink" href="https://t.me/Coptic_Dictionary_bot" target="_blank" rel="noopener noreferrer">🤖 بوت تيليجرام — القاموس القبطي</a>
             <button class="menu-item" id="appDownloadBtn" type="button">📱 حمّل تطبيق القاموس</button>
+            <button class="menu-item" id="donateButton" type="button">💝 تبرع لدعم القاموس</button>
             <hr class="menu-sep">
             <div class="menu-label" id="contactLabel">تواصل معنا</div>
             <a class="menu-item ext" id="waLink" href="https://wa.me/Ebram_El_masry" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
@@ -125,6 +126,49 @@
       <p class="qr-hint" id="qrHint">امسح الباركود بالكاميرا لتحميل التطبيق</p>
       <div id="qrCodeContainer" class="qr-code-container"><span class="qr-loading">جاري التحميل…</span></div>
       <a id="appDirectLink" class="learn-link qr-direct" href="#" target="_blank" rel="noopener noreferrer" hidden>أو اضغط هنا للتحميل المباشر ↓</a>
+    </div>
+  </div>
+  <div id="donateModal" class="qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="qr-modal-content donate-modal-content">
+      <button id="closeDonateModal" class="qr-close" type="button" aria-label="إغلاق">×</button>
+      <h3 id="donateTitle" class="qr-title">💝 تبرع لدعم القاموس</h3>
+      <p class="qr-hint">القاموس مجاني وسيبقى مجانيًا. تبرعك يساعدنا نستمر ونطوّر.</p>
+      <div class="donate-options">
+        <div class="donate-block">
+          <h4 class="donate-block-title">من مصر 🇪🇬</h4>
+          <a class="donate-instapay" href="https://ipn.eg/S/ebramtelda/instapay/4NHiYo" target="_blank" rel="noopener noreferrer">تبرع عبر InstaPay</a>
+        </div>
+        <div class="donate-block">
+          <h4 class="donate-block-title">من خارج مصر 🌍</h4>
+          <p class="donate-note">حوّل على حساب Grey بالدولار أو الباوند أو اليورو:</p>
+          <h5 class="donate-sub">دولار (USD)</h5>
+          <dl class="donate-details">
+            <div><dt>الاسم</dt><dd>Abram Merzik fangary Khalil</dd></div>
+            <div><dt>البنك</dt><dd>Lead</dd></div>
+            <div><dt>رقم الحساب</dt><dd dir="ltr">213669706217</dd></div>
+            <div><dt>التوجيه (ACH / Wire)</dt><dd dir="ltr">101019644</dd></div>
+            <div><dt>نوع الحساب</dt><dd>Checking</dd></div>
+            <div><dt>عنوان البنك</dt><dd>1801 Main St., Kansas City, MO 64108</dd></div>
+          </dl>
+          <h5 class="donate-sub">باوند (GBP)</h5>
+          <dl class="donate-details">
+            <div><dt>الاسم</dt><dd>Abram Merzik fangary Khalil</dd></div>
+            <div><dt>البنك</dt><dd>Clear Junction Limited</dd></div>
+            <div><dt>رقم الحساب</dt><dd dir="ltr">69450916</dd></div>
+            <div><dt>رمز الفرز</dt><dd dir="ltr">04-13-07</dd></div>
+            <div><dt>عنوان البنك</dt><dd>4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</dd></div>
+          </dl>
+          <h5 class="donate-sub">يورو (EUR)</h5>
+          <dl class="donate-details">
+            <div><dt>الاسم</dt><dd>Abram Merzik fangary Khalil</dd></div>
+            <div><dt>البنك</dt><dd>Clear Junction Limited</dd></div>
+            <div><dt>IBAN</dt><dd dir="ltr">GB55CLJU04130769450916</dd></div>
+            <div><dt>SWIFT / BIC</dt><dd dir="ltr">CLJUGB21XXX</dd></div>
+            <div><dt>عنوان البنك</dt><dd>4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</dd></div>
+          </dl>
+          <button id="copyDonateDetails" class="donate-copy" type="button">📋 نسخ بيانات التحويل</button>
+        </div>
+      </div>
     </div>
   </div>
   <div id="shareStage" class="share-stage" aria-hidden="true"></div>
