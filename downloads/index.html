@@ -540,12 +540,16 @@ function __apply(lang){
   if(d && dd) d.setAttribute('content', dd);
   if(window.__onLang) window.__onLang(lang);
 }
-/* اللغة بقت جاية من اختياره في القاموس (نفس المفتاح اللي الصفحة الرئيسية بتحفظه) */
+/* اللغة: ?lang= في الرابط أولاً، ثم اختياره المحفوظ في القاموس (نفس المفتاح اللي الصفحة الرئيسية بتحفظه) */
 (function(){
   var l = 'ar';
   try{
-    var saved = JSON.parse(localStorage.getItem('khmi-lang'));
-    if(saved && T[saved]) l = saved;
+    var q = new URLSearchParams(location.search).get('lang');
+    if(q && T[q]){ l = q; try{ localStorage.setItem('khmi-lang', JSON.stringify(q)); }catch(e){} }
+    else {
+      var saved = JSON.parse(localStorage.getItem('khmi-lang'));
+      if(saved && T[saved]) l = saved;
+    }
   }catch(e){}
   __apply(l);
 })();
