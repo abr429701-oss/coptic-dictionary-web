@@ -104,7 +104,7 @@ writeFileSync(`${OUT}/manifest.json`, JSON.stringify(manifest));
 
 // ---- الملفات الثابتة (مع ختم رقم النسخة داخلها) ----
 const build = createHash("sha1");
-for (const file of ["index.html", "sw.js", "css/app.css", "css/donate.css", "downloads/index.html", "about.html", "learn.html", ...readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)]) build.update(readFileSync(file));
+for (const file of ["index.html", "sw.js", "css/app.css", "css/donate.css", "downloads/index.html", "donate/index.html", "about.html", "learn.html", ...readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)]) build.update(readFileSync(file));
 const B = build.update(hash).digest("hex").slice(0, 10);
 mkdirSync(`${OUT}/js`, { recursive: true });
 mkdirSync(`${OUT}/css`, { recursive: true });
@@ -124,6 +124,8 @@ for (const dir of ["fonts", "assets", "audio-human", "audio-appscript"]) if (exi
 writeFileSync(`${OUT}/index.html`, readFileSync("index.html", "utf8").replaceAll("__B__", B).replace("null; /*MANIFEST*/", `${JSON.stringify(manifest)};`));
 mkdirSync(`${OUT}/downloads`, { recursive: true });
 writeFileSync(`${OUT}/downloads/index.html`, readFileSync("downloads/index.html", "utf8").replaceAll("__B__", B));
+mkdirSync(`${OUT}/donate`, { recursive: true });
+writeFileSync(`${OUT}/donate/index.html`, readFileSync("donate/index.html", "utf8").replaceAll("__B__", B));
 cpSync("sw.js", `${OUT}/downloads/sw.js`); // push.js on /downloads/ registers sw.js relative to the page
 // صفحات التحميل لكل نظام (منقولة من Neocities): كل صفحة في مجلدها تحت /downloads/
 for (const dir of readdirSync("downloads", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
